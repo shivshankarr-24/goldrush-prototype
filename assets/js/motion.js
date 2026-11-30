@@ -147,7 +147,11 @@
   }
 
   // ---------- large images open from a soft inset ----------
-  $$('.sub__media, .ab-open__media, .ab-src__media, .stats__media, .daypart__stage').forEach((el) => {
+  // full-bleed bands: the photo drifts slower than the page
+  $$('[data-band]').forEach((b) => gsap.fromTo($('[data-band-img]', b), { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1, ease: 'none', scrollTrigger: { trigger: b, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  const banner = $('[data-banner-img]');
+  if (banner) gsap.fromTo(banner, { scale: 1.12 }, { scale: 1, duration: 2.2, ease: EASE });
+  $$('.sub__media, .ab-open__media, .ab-src__media, .stats__media, .daypart__stage, .tl__media, .athlete__portrait').forEach((el) => {
     const img = $('img', el);
     const st = { trigger: el, start: 'top 85%', once: true };
     gsap.fromTo(el, { clipPath: 'inset(7% 7% 7% 7% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.6, ease: EASE, scrollTrigger: st });

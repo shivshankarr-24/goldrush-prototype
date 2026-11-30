@@ -67,7 +67,7 @@
           key, id: v.id, variant_id: v.id, product_id: p.id, handle: p.handle,
           product_title: p.display_name, variant_title: v.title, title: `${p.display_name} - ${v.title}`,
           quantity: item.quantity || 1, price, final_price: price, original_price: p.price,
-          image: p.image ? `assets/img/${p.image}` : null, placeholder_tone: p.placeholder_tone || null,
+          image: p.image ? `assets/img/${p.image}` : null, image_cover: !!p.image_cover, placeholder_tone: p.placeholder_tone || null,
           url: `products/${p.handle}.html`, caffeine_mg: p.caffeine_mg || null,
           selling_plan_allocation: plan ? { selling_plan: plan, price, compare_at_price: p.price } : null,
           properties: {},

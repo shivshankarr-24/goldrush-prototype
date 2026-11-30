@@ -4,14 +4,14 @@
       <h2 class="h2" id="fb-title">{{ copy.fuel_bombs.heading }}</h2>
       <p class="lede">{{ copy.fuel_bombs.subline }}</p>
       <p class="display-number fb__big">20<span class="unit">g protein</span></p>
-      <p class="ph-note">Packshots and full nutrition to come from the client.</p>
+      <p class="ph-note">Stock photos until the shoot. Full nutrition to come from the client.</p>
       <a class="link" href="{{ base }}collections/all.html?range=fuel-bombs">Shop Fuel Bombs {% render 'icon', name: 'arrow' %}</a>
     </div>
     <div class="fb__list">
       {% for p in fuel_bombs %}
       <article class="fb-item reveal" data-card>
         <div class="fb-item__media">
-          <div class="ph-art" data-tone="{{ p.placeholder_tone }}"><span class="ph-art__ball" data-name="{{ p.short_name }}"></span></div>
+          {% if p.image %}<img src="{{ base }}assets/img/{{ p.image }}" alt="{{ p.image_alt }}" width="240" height="300" loading="lazy" decoding="async">{% else %}<div class="ph-art" data-tone="{{ p.placeholder_tone }}"><span class="ph-art__ball" data-name="{{ p.short_name }}"></span></div>{% endif %}
           <span class="ph-tag">Packshot to come</span>
         </div>
         <div class="fb-item__body">

@@ -243,7 +243,6 @@ function loadData() {
     if (p.caffeine_mg) p.caffeine_pct = Math.round((p.caffeine_mg / d.shop.daily_caffeine_limit_mg) * 1000) / 10;
     if (p.price) p.sub_price = Math.round((p.price * (100 - d.shop.subscription_discount_pct)) / 10000) * 100;
     p.key_number = p.caffeine_mg ? { value: p.caffeine_mg, unit: 'mg', label: 'caffeine per cup' }
-      : p.range === 'fuel-bombs' && p.protein_g ? { value: p.protein_g, unit: 'g', label: 'protein ' + p.protein_basis }
       : null;
     // non-enumerable so `{{ product | json }}` doesn't follow the circular pairing
     Object.defineProperty(p, 'pairs', { value: p.pairs_with ? byHandle[p.pairs_with] : null, enumerable: false });

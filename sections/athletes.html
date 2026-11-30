@@ -10,9 +10,9 @@
     <ul class="rail athletes__rail">
       {% for a in athletes %}
       <li class="athlete reveal">
-        <div class="athlete__portrait" role="img" aria-label="Portrait of {{ a.name }}, photo pending permission">
-          <span class="athlete__initials" aria-hidden="true">{{ a.initials }}</span>
-          <span class="ph-tag">Photo pending permission</span>
+        <div class="athlete__portrait">
+          {% if a.image %}<img src="{{ base }}assets/img/{{ a.image }}" alt="{{ a.image_alt }}" width="1200" height="900" loading="lazy" decoding="async">{% else %}<span class="athlete__initials" aria-hidden="true">{{ a.initials }}</span>{% endif %}
+          <span class="ph-tag">Stock. Athlete photo pending permission</span>
         </div>
         <figure class="athlete__body">
           <blockquote class="athlete__quote">“{{ a.quote }}”</blockquote>

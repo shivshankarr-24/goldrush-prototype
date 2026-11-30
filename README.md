@@ -57,7 +57,7 @@ Shown on the site as clearly marked placeholders:
 
 ## Credits
 
-Photos from Unsplash (Unsplash License): Munbaik Cycling Clothing (hero), Alexander Red, Charles Gaudreault, Sincerely Media, SUNDAY II SUNDAY, Monaz Hastam, Clint McKoy, Miguel A Amutio. Fonts: Fraunces and Inter (SIL Open Font License). Product art and logo: Goldrush.
+Photos from Unsplash (Unsplash License): Munbaik Cycling Clothing (hero), Alexander Red, Charles Gaudreault, Sincerely Media, SUNDAY II SUNDAY, Monaz Hastam, Clint McKoy, Miguel A Amutio, Andrew Tanglao, Ophélie Pgt, Nature Zen, sheri silver, GC Libraries Creative Tech Lab, Mir Jamshed, Markus Spiske, tabitha turner, Mike Kenneally, Steffan Mitchell, Nathan Dumlao, Anastasiia Chepinska, Faith & Yarn. Every stock photo is tagged on the site as a placeholder. Fonts: Fraunces and Inter (SIL Open Font License). Product art and logo: Goldrush.
 
 ## Design run
 

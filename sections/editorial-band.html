@@ -1,0 +1,15 @@
+{% comment %} Full-bleed editorial band: a big photo that settles as you scroll, with one line set large.
+Uses band (from the template scope): image, w, h, alt, kicker, headline, line, link, link_label. {% endcomment %}
+<section class="band" aria-label="{{ band.headline }}" data-band>
+  <div class="band__media">
+    <img src="{{ base }}assets/img/{{ band.image }}" alt="{{ band.alt }}" width="{{ band.w }}" height="{{ band.h }}" loading="lazy" decoding="async" data-band-img>
+  </div>
+  <div class="band__scrim" aria-hidden="true"></div>
+  <div class="container band__content">
+    {% if band.kicker %}<p class="band__kicker">{{ band.kicker }}</p>{% endif %}
+    <h2 class="band__headline" data-split>{{ band.headline }}</h2>
+    {% if band.line %}<p class="band__line reveal">{{ band.line }}</p>{% endif %}
+    {% if band.link %}<a class="btn btn--light band__cta reveal" href="{{ base }}{{ band.link }}">{{ band.link_label }} {% render 'icon', name: 'arrow' %}</a>{% endif %}
+  </div>
+  <span class="ph-tag band__tag">Stock placeholder</span>
+</section>

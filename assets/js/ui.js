@@ -133,7 +133,7 @@
   $$('[data-cart-close]').forEach((b) => b.addEventListener('click', () => GR.closeLayer()));
 
   function thumb(i) {
-    return i.image ? `<img src="${BASE}${i.image}" alt="" width="80" height="96" loading="lazy">`
+    return i.image ? `<img src="${BASE}${i.image}" alt="" width="80" height="96" loading="lazy"${i.image_cover ? ' class="is-cover"' : ''}>`
       : `<div class="ph-art" data-tone="${i.placeholder_tone || 'gold'}"><span class="ph-art__ball" data-name="${esc(i.product_title.replace(/ Ball$/, ''))}"></span></div>`;
   }
   async function renderCart(cart) {

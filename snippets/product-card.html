@@ -4,13 +4,14 @@
   data-goal="{{ product.goal | join: ' ' }}" data-moment="{{ product.moment | join: ' ' }}">
   <div class="card__media">
     {% if product.image %}
-      <img src="{{ base }}assets/img/{{ product.image }}" alt="{{ product.image_alt }}" width="600" height="750" loading="lazy" decoding="async" {% if product.range == 'bundles' %}class="is-cover"{% endif %}>
+      <img src="{{ base }}assets/img/{{ product.image }}" alt="{{ product.image_alt }}" width="600" height="750" loading="lazy" decoding="async" {% if product.image_cover %}class="is-cover"{% endif %}>
+      {% if product.image_stock %}<span class="ph-tag" data-short="Stock">Stock placeholder</span>{% endif %}
       {% if product.image2 %}<img class="card__img2" src="{{ base }}assets/img/{{ product.image2 }}" alt="" width="600" height="750" loading="lazy" decoding="async">{% endif %}
     {% else %}
       <div class="ph-art" data-tone="{{ product.placeholder_tone }}"><span class="ph-art__ball {% if product.range == 'merch' %}ph-art__ball--tee{% endif %}" data-name="{{ product.display_name }}"></span></div>
-      <span class="ph-tag">Packshot to come</span>
+      <span class="ph-tag" data-short="Pending">Packshot to come</span>
     {% endif %}
-    {% if product.coming_soon %}<span class="card__badge chip chip--solid">Coming soon</span>{% endif %}
+    {% if product.coming_soon %}<span class="card__badge chip chip--solid">Coming soon</span>{% elsif product.protein_g %}<span class="card__badge card__badge--stat"><b>{{ product.protein_g }} g</b> protein</span>{% endif %}
     {% if product.price %}
     <div class="card__quick">
       <button class="btn btn--small btn--light" type="button" data-quick-add="{{ product.handle }}" aria-label="Quick add {{ product.display_name }}">{% render 'icon', name: 'plus' %}<span class="card__quick-label">Add</span></button>
@@ -23,7 +24,7 @@
       {% if product.key_number %}<span class="card__number">{{ product.key_number.value }}<small>{{ product.key_number.unit }}</small></span>{% endif %}
     </div>
     <div class="card__meta">
-      <span>{% if product.key_number %}{{ product.key_number.label }}{% elsif product.range == 'fuel-bombs' %}Protein to confirm{% else %}{{ product.tagline }}{% endif %}</span>
+      <span>{% if product.key_number %}{{ product.key_number.label }}{% else %}{{ product.tagline }}{% endif %}</span>
     </div>
     <div class="card__meta">
       <span class="price">{% if product.price %}{{ product.price | money }}{% else %}Price soon{% endif %}</span>

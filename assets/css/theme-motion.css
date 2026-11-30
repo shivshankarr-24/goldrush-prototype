@@ -108,3 +108,31 @@ p { text-wrap: pretty; }
 .card__meta .price { color: var(--color-ink); font-size: 15px; }
 .drawer__plan { align-items: flex-start; }
 .drawer__plan::before { flex: none; margin-top: 0.55em; }
+
+/* protein tag on the image, same place as other card badges */
+.card__badge--stat { display: inline-flex; align-items: baseline; gap: 5px; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-white); font-size: 13px; letter-spacing: 0.01em; }
+.card__badge--stat b { font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1; letter-spacing: -0.01em; }
+
+/* ---------- round 8: photography ---------- */
+.drawer__thumb img.is-cover { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+.fb-item__media img { width: 100%; height: 100%; object-fit: cover; }
+.athlete__portrait { overflow: hidden; }
+.athlete__portrait img { width: 100%; height: 100%; object-fit: cover; }
+.athlete__portrait .ph-tag { max-width: calc(100% - 24px); }
+.tl__media { margin: 0 0 var(--space-4); aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; background: var(--color-surface); }
+.tl__media img { width: 100%; height: 100%; object-fit: cover; }
+.tl__media--pack img { object-fit: contain; padding: 10%; mix-blend-mode: multiply; }
+.coll-head__banner { position: relative; margin: var(--space-5) 0 0; border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 2200 / 600; background: #2A1F18; }
+.coll-head__banner img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 767px) { .coll-head__banner { aspect-ratio: 16 / 9; } }
+.pdp__slide--life .ph-tag, .card__media .ph-tag { z-index: 2; }
+@media (min-width: 1024px) {
+  .tl { align-items: start; }
+  .tl__media { width: 100%; }
+}
+/* phones: card tags shrink to one word so they never collide with Add */
+@media (max-width: 767px) {
+  .card .ph-tag[data-short] { font-size: 0; padding: 5px 8px; }
+  .card .ph-tag[data-short]::before { content: attr(data-short); font-size: 11px; }
+  .coll__soon .card__media { aspect-ratio: 4 / 5; }
+}

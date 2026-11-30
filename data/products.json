@@ -229,28 +229,65 @@
           "format": "thousands"
         }
       ]
+    },
+    "bands": {
+      "home": {
+        "image": "band-espresso.webp",
+        "w": 2200,
+        "h": 1467,
+        "alt": "Espresso pouring from a machine into a white cup",
+        "kicker": "Performance Series",
+        "headline": "Taste the rush.",
+        "line": "Roasted in Bengaluru. Built for the start line.",
+        "link": "collections/all.html?range=coffee",
+        "link_label": "Shop the blends"
+      },
+      "product": {
+        "image": "band-beans-cup.webp",
+        "w": 2200,
+        "h": 1200,
+        "alt": "A cappuccino resting in a bed of roasted coffee beans",
+        "kicker": "Five origins",
+        "headline": "Ground the way you brew.",
+        "line": "Whole bean to very fine. Pick yours above."
+      }
     }
   },
   "timeline": [
     {
       "year": "2015",
-      "text": "First cappuccino in Bangalore."
+      "text": "First cappuccino in Bangalore.",
+      "image": "tl-2015.webp",
+      "alt": "A cappuccino on a wooden table",
+      "pack": false
     },
     {
       "year": "2018",
-      "text": "Eight coffee-producing countries."
+      "text": "Eight coffee-producing countries.",
+      "image": "tl-2018.webp",
+      "alt": "Roasted coffee beans",
+      "pack": false
     },
     {
       "year": "2019",
-      "text": "Coffee Garage opens."
+      "text": "Coffee Garage opens.",
+      "image": "tl-2019.webp",
+      "alt": "A coffee bar counter",
+      "pack": false
     },
     {
       "year": "2022–24",
-      "text": "3,000+ hours of R&D."
+      "text": "3,000+ hours of R&D.",
+      "image": "tl-2022.webp",
+      "alt": "A barista pouring milk into coffee",
+      "pack": false
     },
     {
       "year": "2024",
-      "text": "Goldrush launches."
+      "text": "Goldrush launches.",
+      "image": "pack-bolt.webp",
+      "alt": "The Goldrush Bolt pack and pouch",
+      "pack": true
     }
   ],
   "origins": [
@@ -316,13 +353,17 @@
       "name": "C.S. Santosh",
       "role": "3-time Dakar Rally finisher",
       "initials": "CS",
-      "quote": "The performance angle instantly caught my attention. Gave it a shot and honestly, it blew me away."
+      "quote": "The performance angle instantly caught my attention. Gave it a shot and honestly, it blew me away.",
+      "image": "ath-rally.webp",
+      "image_alt": "Rally vehicle kicking up dust on a desert track (stock image, not the athlete)"
     },
     {
       "name": "Tim Sharma",
       "role": "Professional triathlete",
       "initials": "TS",
-      "quote": "That caffeine kick is exactly how I like to start my day."
+      "quote": "That caffeine kick is exactly how I like to start my day.",
+      "image": "ath-triathlon.webp",
+      "image_alt": "Triathletes on the bike leg of a race (stock image, not the athlete)"
     }
   ],
   "reviews": {
@@ -603,7 +644,7 @@
       ],
       "rating": null,
       "rating_count": 0,
-      "image": null,
+      "image": "fb-golden.webp",
       "placeholder_tone": "gold",
       "summary": "Anti-inflammatory spice, slow energy.",
       "options": {
@@ -617,6 +658,12 @@
         "20 g protein",
         "Turmeric and ginger",
         "Made with dates"
+      ],
+      "image_alt": "Energy balls in a bowl with dates and nut butter (stock)",
+      "image_cover": true,
+      "image_stock": true,
+      "lifestyle": [
+        "moment-recovery.webp"
       ]
     },
     {
@@ -647,7 +694,7 @@
       ],
       "rating": null,
       "rating_count": 0,
-      "image": null,
+      "image": "fb-chocolate.webp",
       "placeholder_tone": "cocoa",
       "summary": "Nutrition to come from the client.",
       "options": {
@@ -659,6 +706,12 @@
       "pairs_with": "inspired-by-bolt",
       "claims": [
         "Protein to confirm"
+      ],
+      "image_alt": "Coconut-dusted energy balls on a white plate (stock)",
+      "image_cover": true,
+      "image_stock": true,
+      "lifestyle": [
+        "moment-recovery.webp"
       ]
     },
     {
@@ -690,7 +743,7 @@
       ],
       "rating": null,
       "rating_count": 0,
-      "image": null,
+      "image": "fb-pistachio.webp",
       "placeholder_tone": "rose",
       "summary": "Nutrition to come from the client.",
       "options": {
@@ -702,6 +755,12 @@
       "pairs_with": "inspired-by-tiger",
       "claims": [
         "Protein to confirm"
+      ],
+      "image_alt": "Date and seed truffles in a vintage tin (stock)",
+      "image_cover": true,
+      "image_stock": true,
+      "lifestyle": [
+        "moment-recovery.webp"
       ]
     },
     {
@@ -722,7 +781,9 @@
       "image_alt": "Water poured into an Aeropress",
       "summary": "Coming soon.",
       "rating": null,
-      "rating_count": 0
+      "rating_count": 0,
+      "image_cover": true,
+      "image_stock": true
     },
     {
       "id": 4001,
@@ -735,11 +796,14 @@
       "coming_soon": true,
       "moment": [],
       "goal": [],
-      "image": null,
+      "image": "merch-tee.webp",
       "placeholder_tone": "ink",
       "summary": "Coming soon.",
       "rating": null,
-      "rating_count": 0
+      "rating_count": 0,
+      "image_alt": "Black crew-neck tee on a hanger (stock)",
+      "image_cover": true,
+      "image_stock": true
     },
     {
       "id": 4002,

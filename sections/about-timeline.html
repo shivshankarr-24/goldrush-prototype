@@ -5,6 +5,7 @@
       {% for t in timeline %}
       <li class="tl__item reveal">
         <span class="tl__dot" aria-hidden="true"></span>
+        {% if t.image %}<figure class="tl__media {% if t.pack %}tl__media--pack{% endif %}"><img src="{{ base }}assets/img/{{ t.image }}" alt="{{ t.alt }}" width="900" height="1125" loading="lazy" decoding="async"></figure>{% endif %}
         <p class="tl__year">{{ t.year }}</p>
         <p class="tl__text">{{ t.text }}</p>
       </li>
