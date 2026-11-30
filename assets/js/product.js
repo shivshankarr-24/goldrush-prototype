@@ -80,7 +80,10 @@
   root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { qty.value = Math.max(1, Math.min(99, (Number(qty.value) || 1) + Number(b.dataset.step))); update(); }));
   qty.addEventListener('input', update);
 
-  if (new URL(location.href).searchParams.get('plan') === 'subscribe') form.querySelector('input[name=plan][value=subscribe]').checked = true;
+  const qp = new URL(location.href).searchParams;
+  if (qp.get('plan') === 'subscribe') form.querySelector('input[name=plan][value=subscribe]').checked = true;
+  if (qp.get('grind')) { const g = form.querySelector('input[name=grind][value="' + CSS.escape(qp.get('grind')) + '"]'); if (g) g.checked = true; }
+  if (qp.get('weeks')) { const f = form.querySelector('select[name=freq]'); if (f) f.value = qp.get('weeks'); }
   update();
 
   // ---- add to cart ----

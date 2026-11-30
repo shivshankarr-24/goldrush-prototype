@@ -18,7 +18,7 @@
           <h3 class="fb-item__name"><a href="{{ base }}products/{{ p.handle }}.html" data-product-name="{{ p.handle }}">{{ p.display_name }}</a></h3>
           <p class="small muted">{{ p.ingredients | join: ', ' }}</p>
           <div class="fb-item__foot">
-            <p class="fb-item__num">{% if p.protein_g %}<b>{{ p.protein_g }} g</b> protein{% else %}<span class="muted">Protein to confirm</span>{% endif %}</p>
+            <p class="fb-item__num">{% if p.protein_g %}<b>{{ p.protein_g }} g</b> protein{% endif %}</p>
           </div>
         </div>
         <button class="btn btn--small btn--secondary fb-item__add" type="button" data-quick-add="{{ p.handle }}" aria-label="Add {{ p.display_name }}, {{ p.price | money }}">Add · {{ p.price | money }}</button>

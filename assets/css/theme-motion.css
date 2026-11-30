@@ -136,3 +136,65 @@ p { text-wrap: pretty; }
   .card .ph-tag[data-short]::before { content: attr(data-short); font-size: 11px; }
   .coll__soon .card__media { aspect-ratio: 4 / 5; }
 }
+
+/* ---------- round 9: critic fixes ---------- */
+/* packshots larger, on their blend tint */
+.card__media[style*='--tint'] { background: var(--tint); }
+.card__media[style*='--tint'] img:first-child { padding: 3%; }
+.bp-card[style*='--tint'] { background: var(--tint); }
+.bp-card__media img { padding: 4% 5% 0; }
+.pdp__slide--pack[style*='--tint'] { background: var(--tint); }
+@media (min-width: 1024px) { .pdp__slide { aspect-ratio: 5 / 4; } }
+
+/* hero: bigger headline, readable nav over the photo */
+.hero__title { font-size: clamp(56px, 8.4vw, 136px); line-height: 0.95; max-width: 9ch; }
+.hero__sub { font-size: clamp(18px, 1.5vw, 21px); }
+.site-header--overlay:not(.is-scrolled) { background: rgba(18, 14, 10, 0.16); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+/* editorial bands: letters never touch, lighter espresso */
+.band__headline { letter-spacing: -0.02em; }
+.band__scrim { background: rgba(14, 11, 8, 0.28); }
+.band { min-height: clamp(480px, 70vh, 720px); }
+
+/* stat cards: an exact 2x2, equal height */
+@media (min-width: 900px) {
+  .stat-card { width: 280px; min-height: 152px; display: flex; flex-direction: column; justify-content: space-between; }
+  .stat-card--1 { left: 32px; top: 32px; }
+  .stat-card--3 { left: 32px; bottom: 32px; }
+  .stat-card--2 { right: 32px; top: 32px; }
+  .stat-card--4 { right: 32px; bottom: 32px; }
+}
+.stat-card__unit { font-size: 0.42em; vertical-align: baseline; }
+
+/* subscription builder: real controls */
+.sub__steps > div { display: grid; gap: var(--space-2); }
+.sub__label { font-size: var(--text-sm); font-weight: 600; }
+.sub__steps button.chip[aria-checked='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+.sub__price { font-size: var(--text-md); }
+.sub__price b { font-family: var(--font-display); font-weight: 400; font-size: 26px; letter-spacing: -0.01em; }
+@media (min-width: 1024px) { .sub__steps > div { grid-template-columns: 96px 1fr; align-items: center; } }
+
+/* Fuel Bomb rows: bigger thumbs */
+@media (min-width: 1024px) { .fb-item { grid-template-columns: 160px minmax(0, 1fr) auto; } }
+.fb-item__media { border-radius: 12px; }
+
+/* product options: all grinds on one line */
+.pill span { padding: 0 14px; }
+.pills { gap: 6px; }
+
+/* shop banner shorter so products show sooner */
+.coll-head__banner { aspect-ratio: 2200 / 520; }
+
+/* marquee fades at the edges */
+.marquee__track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.marquee { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.marquee__track { -webkit-mask-image: none; mask-image: none; }
+
+/* cart: readable actions, visible progress */
+.drawer__remove { color: #444; font-size: var(--text-sm); }
+.drawer__meter { height: 4px; }
+
+/* advisor preview reads as an example answer sheet, not form fields */
+.ap__row { background: none; border: 0; border-bottom: 1px solid var(--color-line); border-radius: 0; padding: 14px 0; }
+.ap__chat { gap: 0; }
+.ap__result { margin-top: var(--space-4); }

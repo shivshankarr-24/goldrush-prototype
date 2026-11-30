@@ -52,7 +52,7 @@
     span.textContent = n;
     span.setAttribute('aria-label', n + ' products');
     b.appendChild(span);
-    if (!n) b.disabled = true;
+    if (!n) b.hidden = true;
   });
 
   let state = readState();

@@ -10,25 +10,26 @@
 
       <p class="display-number sub__save">{{ shop.subscription_discount_pct }}%<span class="unit">off every bag</span></p>
 
-      <dl class="sub__steps">
-        <div>
-          <dt>Blends</dt>
-          <dd class="chips">{% for p in coffees %}<span class="chip">{{ p.short_name }} {{ p.caffeine_mg }} mg</span>{% endfor %}</dd>
+      <div class="sub__steps" data-sub-builder data-price="{{ coffees.first.sub_price }}" data-base="{{ base }}">
+        <div role="radiogroup" aria-label="Blend">
+          <span class="sub__label">Blend</span>
+          <div class="chips">{% for p in coffees %}<button class="chip" type="button" role="radio" aria-checked="{% if p.handle == 'inspired-by-jordan' %}true{% else %}false{% endif %}" data-sub="blend" data-value="{{ p.handle }}">{{ p.short_name }} · {{ p.caffeine_mg }} mg</button>{% endfor %}</div>
         </div>
-        <div>
-          <dt>Grind</dt>
-          <dd class="chips">{% for g in coffees.first.options.grind %}<span class="chip">{{ g }}</span>{% endfor %}</dd>
+        <div role="radiogroup" aria-label="Grind">
+          <span class="sub__label">Grind</span>
+          <div class="chips">{% for g in coffees.first.options.grind %}<button class="chip" type="button" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-sub="grind" data-value="{{ g }}">{{ g }}</button>{% endfor %}</div>
         </div>
-        <div>
-          <dt>Rhythm</dt>
-          <dd class="chips">{% for f in shop.subscription_frequencies %}<span class="chip">{{ f.label }}</span>{% endfor %}</dd>
+        <div role="radiogroup" aria-label="Rhythm">
+          <span class="sub__label">Rhythm</span>
+          <div class="chips">{% for f in shop.subscription_frequencies %}<button class="chip" type="button" role="radio" aria-checked="{% if f.value == 4 %}true{% else %}false{% endif %}" data-sub="weeks" data-value="{{ f.value }}">{{ f.label }}</button>{% endfor %}</div>
         </div>
-      </dl>
+      </div>
 
       <div class="sub__actions">
-        <a class="btn" href="{{ base }}products/inspired-by-jordan.html?plan=subscribe">{{ copy.subscribe.button }}</a>
-        <p class="small muted">Skip, pause or cancel any time.</p>
+        <a class="btn" href="{{ base }}products/inspired-by-jordan.html?plan=subscribe" data-sub-go>{{ copy.subscribe.button }}</a>
+        <p class="sub__price"><b data-sub-price>{{ coffees.first.sub_price | money }}</b> <span class="muted" data-sub-rhythm>every 4 weeks</span></p>
       </div>
+      <p class="small muted">Skip, pause or cancel any time.</p>
     </div>
   </div>
 </section>

@@ -5,3 +5,4 @@ cook/compare/
 .DS_Store
 Thumbs.db
 cook/
+.build.lock

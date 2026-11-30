@@ -294,3 +294,30 @@
   window.addEventListener('scroll', set, { passive: true });
   set();
 })();
+
+
+/* Subscription builder on the home page: one choice per row, live price, link carries the choice. */
+(function () {
+  const root = document.querySelector('[data-sub-builder]');
+  if (!root) return;
+  const go = document.querySelector('[data-sub-go]');
+  const rhythm = document.querySelector('[data-sub-rhythm]');
+  const state = {};
+  root.querySelectorAll('[aria-checked="true"]').forEach((b) => (state[b.dataset.sub] = b.dataset.value));
+  function sync() {
+    const u = new URL(root.dataset.base + 'products/' + state.blend + '.html', location.href);
+    u.searchParams.set('plan', 'subscribe');
+    u.searchParams.set('grind', state.grind);
+    u.searchParams.set('weeks', state.weeks);
+    go.href = u.pathname + u.search;
+    rhythm.textContent = 'every ' + state.weeks + ' weeks';
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sub]');
+    if (!b) return;
+    root.querySelectorAll('[data-sub="' + b.dataset.sub + '"]').forEach((x) => x.setAttribute('aria-checked', x === b));
+    state[b.dataset.sub] = b.dataset.value;
+    sync();
+  });
+  sync();
+})();

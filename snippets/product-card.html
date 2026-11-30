@@ -2,7 +2,7 @@
 <article class="card reveal {% if product.coming_soon %}card--soon{% endif %}"
   data-card data-range="{{ product.range }}" data-level="{{ product.caffeine_level }}"
   data-goal="{{ product.goal | join: ' ' }}" data-moment="{{ product.moment | join: ' ' }}">
-  <div class="card__media">
+  <div class="card__media" {% if product.tint %}style="--tint: {{ product.tint }}"{% endif %}>
     {% if product.image %}
       <img src="{{ base }}assets/img/{{ product.image }}" alt="{{ product.image_alt }}" width="600" height="750" loading="lazy" decoding="async" {% if product.image_cover %}class="is-cover"{% endif %}>
       {% if product.image_stock %}<span class="ph-tag" data-short="Stock">Stock placeholder</span>{% endif %}

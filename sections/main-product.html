@@ -3,7 +3,7 @@
     <div class="pdp__gallery" data-gallery>
       <div class="pdp__slides" data-slides tabindex="0" aria-label="Product images, swipe for more">
         {% if product.image %}
-          <figure class="pdp__slide {% if product.image_cover %}pdp__slide--life{% else %}pdp__slide--pack{% endif %}"><img src="{{ base }}assets/img/{{ product.image }}" alt="{{ product.image_alt }}" width="1200" height="{% if product.image_cover %}1500{% else %}840{% endif %}" fetchpriority="high">{% if product.image_stock %}<span class="ph-tag">Stock placeholder</span>{% endif %}</figure>
+          <figure class="pdp__slide {% if product.image_cover %}pdp__slide--life{% else %}pdp__slide--pack{% endif %}" {% if product.tint %}style="--tint: {{ product.tint }}"{% endif %}><img src="{{ base }}assets/img/{{ product.image }}" alt="{{ product.image_alt }}" width="1200" height="{% if product.image_cover %}1500{% else %}840{% endif %}" fetchpriority="high">{% if product.image_stock %}<span class="ph-tag">Stock placeholder</span>{% endif %}</figure>
           {% if product.image2 %}<figure class="pdp__slide pdp__slide--label"><img src="{{ base }}assets/img/{{ product.image2 }}" alt="{{ product.image2_alt }}" width="800" height="978" loading="lazy"></figure>{% endif %}
           {% for l in product.lifestyle %}<figure class="pdp__slide pdp__slide--life"><img src="{{ base }}assets/img/{{ l }}" alt="{{ product.display_name }} in use" width="1200" height="900" loading="lazy"><span class="ph-tag">Stock placeholder</span></figure>{% endfor %}
         {% else %}

@@ -336,14 +336,28 @@ function build() {
   console.log(`built ${out.length} pages in ${Date.now() - t0} ms`);
 }
 
-try { build(); } catch (e) { console.error('BUILD FAILED:', e.message); if (!process.argv.includes('--watch')) process.exit(1); }
+// one build at a time: a lock file in dist's parent folder, released when the build ends
+import { openSync, closeSync, unlinkSync, statSync as statLock } from 'node:fs';
+const LOCK = join(ROOT, '.build.lock');
+function withLock(fn) {
+  const start = Date.now();
+  for (;;) {
+    try { closeSync(openSync(LOCK, 'wx')); break; } catch {
+      try { if (Date.now() - statLock(LOCK).mtimeMs > 15000) { unlinkSync(LOCK); continue; } } catch {}
+      if (Date.now() - start > 20000) throw new Error('build lock busy');
+      const t = Date.now(); while (Date.now() - t < 100) {}
+    }
+  }
+  try { fn(); } finally { try { unlinkSync(LOCK); } catch {} }
+}
+try { withLock(build); } catch (e) { console.error('BUILD FAILED:', e.message); if (!process.argv.includes('--watch')) process.exit(1); }
 
 if (process.argv.includes('--watch')) {
   let timer;
   for (const d of ['', 'sections', 'snippets', 'layout', 'assets/css', 'assets/js', 'data']) {
     watch(join(ROOT, d), (ev, file) => {
       if (d === '' && !/^(index|collection|product|about)\.html$/.test(file || '')) return; // ignore dist/ and other root files
-      clearTimeout(timer); timer = setTimeout(() => { try { build(); } catch (e) { console.error('BUILD FAILED:', e.message); } }, 120); });
+      clearTimeout(timer); timer = setTimeout(() => { try { withLock(build); } catch (e) { console.error('BUILD FAILED:', e.message); } }, 120); });
   }
   console.log('watching for changes');
 }

@@ -56,6 +56,23 @@
   GR.motion = true;
   gsap.registerPlugin(ScrollTrigger);
   const EASE = 'expo.out';
+  const watchers = new Map();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const fns = watchers.get(en.target) || [];
+      watchers.delete(en.target);
+      io.unobserve(en.target);
+      fns.forEach((fn) => fn());
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  // run fn once when el first comes into view
+  const seen = (el, fn) => { if (!el) return; watchers.set(el, [...(watchers.get(el) || []), fn]); io.observe(el); };
+  // safety net: anything already on screen or scrolled past fires even if the observer missed a fast jump
+  const fire = (el) => { const fns = watchers.get(el) || []; watchers.delete(el); io.unobserve(el); fns.forEach((fn) => fn()); };
+  const sweep = () => { const limit = innerHeight * 0.92; for (const el of [...watchers.keys()]) if (el.getBoundingClientRect().top < limit) fire(el); };
+  window.addEventListener('scroll', sweep, { passive: true });
+  window.addEventListener('load', () => setTimeout(sweep, 300));
   const mm = gsap.matchMedia();
 
   // ---------- smooth scroll ----------
@@ -95,19 +112,18 @@
   headings.forEach((h) => {
     const words = split(h);
     gsap.set(words, { yPercent: 110 });
-    ScrollTrigger.create({ trigger: h, start: 'top 88%', once: true, onEnter: () => gsap.to(words, { yPercent: 0, duration: 1.2, ease: EASE, stagger: 0.06 }) });
+    seen(h, () => gsap.to(words, { yPercent: 0, duration: 1.2, ease: EASE, stagger: 0.06 }));
   });
 
   // ---------- reveals ----------
   gsap.set('.reveal', { opacity: 0, y: 36 });
-  ScrollTrigger.batch('.reveal', {
-    start: 'top 90%',
-    once: true,
-    onEnter: (els) => {
-      els.forEach((e) => e.classList.add('is-in'));
-      gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.09, overwrite: true });
-    },
-  });
+  let batch = [], flushTimer = null;
+  const flush = () => {
+    const els = batch; batch = []; flushTimer = null;
+    els.forEach((e) => e.classList.add('is-in'));
+    gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.09, overwrite: true });
+  };
+  $$('.reveal').forEach((el) => seen(el, () => { batch.push(el); if (!flushTimer) flushTimer = setTimeout(flush, 30); }));
 
   // ---------- count-ups on big numbers ----------
   $$('.display-number, .card__number, .fb-item__num b').forEach((el) => {
@@ -128,7 +144,7 @@
     const fmt = (v) => (el.dataset.format === 'thousands' ? Math.round(v).toLocaleString('en-IN') : v.toFixed(decimals));
     el.textContent = fmt(0);
     const o = { v: 0 };
-    ScrollTrigger.create({ trigger: el, start: 'top bottom', once: true, onEnter: () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)) }) });
+    seen(el, () => gsap.to(o, { v: end, duration: 1.8, ease: 'power3.out', onUpdate: () => (el.textContent = fmt(o.v)) }));
   });
 
   // ---------- hero: slow zoom-in, words rise, gentle parallax out ----------
@@ -153,9 +169,13 @@
   if (banner) gsap.fromTo(banner, { scale: 1.12 }, { scale: 1, duration: 2.2, ease: EASE });
   $$('.sub__media, .ab-open__media, .ab-src__media, .stats__media, .daypart__stage, .tl__media, .athlete__portrait').forEach((el) => {
     const img = $('img', el);
-    const st = { trigger: el, start: 'top 85%', once: true };
-    gsap.fromTo(el, { clipPath: 'inset(7% 7% 7% 7% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.6, ease: EASE, scrollTrigger: st });
-    if (img && !el.classList.contains('daypart__stage')) gsap.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: EASE, scrollTrigger: { ...st } });
+    gsap.set(el, { clipPath: 'inset(7% 7% 7% 7% round 24px)' });
+    const zoom = img && !el.classList.contains('daypart__stage');
+    if (zoom) gsap.set(img, { scale: 1.18 });
+    seen(el, () => {
+      gsap.to(el, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1.6, ease: EASE });
+      if (zoom) gsap.to(img, { scale: 1, duration: 1.8, ease: EASE });
+    });
   });
 
   // ---------- marquee: steady drift, quickens with scroll speed, rests on hover ----------
@@ -176,7 +196,7 @@
   // ---------- caffeine compare: bars grow in sequence ----------
   $$('[data-compare]').forEach((sec) => {
     const fills = $$('[data-compare-fill]', sec);
-    ScrollTrigger.create({ trigger: $('.compare__chart', sec), start: 'top 80%', once: true, onEnter: () => gsap.to(fills, { scaleX: 1, duration: 1.5, ease: EASE, stagger: 0.12 }) });
+    seen($('.compare__chart', sec), () => gsap.to(fills, { scaleX: 1, duration: 1.5, ease: EASE, stagger: 0.12 }));
   });
 
   // ---------- stats: photo settles, cards drift at their own speeds (desktop) ----------

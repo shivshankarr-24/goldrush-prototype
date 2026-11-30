@@ -31,7 +31,7 @@
 
     <div class="bp-grid">
       {% for p in coffees %}
-      <article class="bp-card reveal {% if forloop.index == 2 %}is-active{% endif %}" role="tabpanel" id="bp-panel-{{ p.handle }}" aria-labelledby="bp-tab-{{ p.handle }}" data-blend-panel="{{ p.handle }}">
+      <article style="--tint: {{ p.tint }}" class="bp-card reveal {% if forloop.index == 2 %}is-active{% endif %}" role="tabpanel" id="bp-panel-{{ p.handle }}" aria-labelledby="bp-tab-{{ p.handle }}" data-blend-panel="{{ p.handle }}">
         <a class="bp-card__media" href="{{ base }}products/{{ p.handle }}.html" tabindex="-1" aria-hidden="true">
           <img src="{{ base }}assets/img/{{ p.image }}" alt="" width="600" height="420" loading="lazy" decoding="async">
         </a>

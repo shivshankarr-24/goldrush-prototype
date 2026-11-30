@@ -47,7 +47,7 @@
     },
     "fuel_bombs": {
       "heading": "Fuel Bombs.",
-      "subline": "Real food. 20 g protein. Made to carry."
+      "subline": "Real food. Made to carry."
     },
     "moments": {
       "heading": "Shop by moment."
@@ -91,7 +91,7 @@
       "status": "Quotes from the current Goldrush site, some about the café. Live product reviews will come from the reviews app."
     },
     "story_strip": {
-      "line": "It started with one cappuccino in Bangalore, 2015.",
+      "line": "It started with one cappuccino in Bengaluru, 2015.",
       "button": "Read our story"
     },
     "newsletter": {
@@ -222,7 +222,7 @@
           "speed": -8
         },
         {
-          "value": 3000,
+          "value": "3,000",
           "unit": "+",
           "label": "hours of R&D before launch",
           "speed": 22,
@@ -243,10 +243,10 @@
         "link_label": "Shop the blends"
       },
       "product": {
-        "image": "band-beans-cup.webp",
+        "image": "coll-banner.webp",
         "w": 2200,
-        "h": 1200,
-        "alt": "A cappuccino resting in a bed of roasted coffee beans",
+        "h": 900,
+        "alt": "Freshly roasted coffee beans",
         "kicker": "Five origins",
         "headline": "Ground the way you brew.",
         "line": "Whole bean to very fine. Pick yours above."
@@ -256,7 +256,7 @@
   "timeline": [
     {
       "year": "2015",
-      "text": "First cappuccino in Bangalore.",
+      "text": "First cappuccino in Bengaluru.",
       "image": "tl-2015.webp",
       "alt": "A cappuccino on a wooden table",
       "pack": false
@@ -495,7 +495,8 @@
         ]
       },
       "pairs_with": "golden-protein-ball",
-      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India."
+      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India.",
+      "tint": "#E5E7EE"
     },
     {
       "id": 1002,
@@ -553,7 +554,8 @@
         ]
       },
       "pairs_with": "golden-protein-ball",
-      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India."
+      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India.",
+      "tint": "#E3EAE2"
     },
     {
       "id": 1003,
@@ -613,7 +615,8 @@
         ]
       },
       "pairs_with": "golden-protein-ball",
-      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India."
+      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India.",
+      "tint": "#F0E2DE"
     },
     {
       "id": 2001,
