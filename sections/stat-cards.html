@@ -1,0 +1,23 @@
+{% comment %} Floating stat cards: the photo scales slowly and each card drifts at its own speed as you scroll. {% endcomment %}
+<section class="section stats" aria-labelledby="stats-title" data-stats>
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h2" id="stats-title" data-split>{{ copy.stats.heading }}</h2>
+    </div>
+    <div class="stats__stage">
+      <picture class="stats__media">
+        <source media="(max-width: 767px)" srcset="{{ base }}assets/img/stats-jog-mobile.webp" width="900" height="1200">
+        <img src="{{ base }}assets/img/stats-jog.webp" alt="A runner at sunrise beside a chain-link fence" width="2000" height="1048" loading="lazy" decoding="async" data-stats-img>
+      </picture>
+      <span class="ph-tag">Stock placeholder</span>
+      <ul class="stats__cards">
+        {% for c in copy.stats.cards %}
+        <li class="stat-card stat-card--{{ forloop.index }}" data-speed="{{ c.speed }}">
+          <p class="stat-card__num"><span data-count {% if c.format %}data-format="{{ c.format }}"{% endif %}>{{ c.value }}</span>{% if c.unit %}<span class="stat-card__unit">{{ c.unit }}</span>{% endif %}</p>
+          <p class="stat-card__label">{{ c.label }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -16,6 +16,10 @@
     fill.parentElement.style.setProperty('--fill', (Number(tab.dataset.mg) / 400) * 100 + '%');
     if (focus) tab.focus();
   }
+  const grid = root.querySelector('.bp-grid');
+  const engage = () => grid.classList.add('is-engaged');
+  root.addEventListener('pointerenter', engage, { once: true });
+  root.addEventListener('focusin', engage, { once: true });
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(t));
     t.addEventListener('keydown', (e) => {

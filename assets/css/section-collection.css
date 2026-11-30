@@ -66,3 +66,5 @@
 }
 .coll__group .chip, .coll__active .chip, button.chip { text-transform: none; letter-spacing: 0; font-size: var(--text-sm); }
 .coll__note { text-transform: none; }
+.chip__count { margin-left: 6px; font-size: 12px; color: var(--color-muted); font-feature-settings: 'tnum'; }
+button.chip[aria-pressed='true'] .chip__count { color: rgba(255, 255, 255, 0.72); }

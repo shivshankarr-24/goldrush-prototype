@@ -1,0 +1,43 @@
+{% comment %} Day-part accordion: replaces the shop-by-moment grid. Each moment opens, swaps the photo and suggests one product. Links still go to the filtered collection. {% endcomment %}
+<section class="section daypart" aria-labelledby="dp-title" data-daypart>
+  <div class="container daypart__grid">
+    <div class="daypart__list">
+      <div class="section-head">
+        <h2 class="h2" id="dp-title" data-split>{{ copy.daypart.heading }}</h2>
+        <p class="lede reveal">{{ copy.daypart.subline }}</p>
+      </div>
+      {% for d in copy.daypart.items %}
+      {% assign pick = products | find: 'handle', d.pick %}
+      <div class="dp-item reveal {% if forloop.first %}is-open{% endif %}" data-dp-item="{{ forloop.index0 }}">
+        <h3 class="dp-item__h">
+          <button class="dp-item__head" type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="dp-panel-{{ forloop.index }}" id="dp-head-{{ forloop.index }}">
+            <span class="dp-item__time">{{ d.time }}</span>
+            <span class="dp-item__title">{{ d.title }}</span>
+            <span class="dp-item__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="dp-item__panel" id="dp-panel-{{ forloop.index }}" role="region" aria-labelledby="dp-head-{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+          <div class="dp-item__inner">
+            <figure class="dp-item__media-mobile"><img src="{{ base }}assets/img/{{ d.image }}" alt="{{ d.alt }}" width="{{ d.w }}" height="{{ d.h }}" loading="lazy" decoding="async"></figure>
+            <p class="dp-item__line">{{ d.line }}</p>
+            <div class="dp-item__pick">
+              <span class="small muted">Pick</span>
+              <a class="dp-item__product" href="{{ base }}products/{{ pick.handle }}.html">{{ pick.display_name }}{% if pick.caffeine_mg %} · {{ pick.caffeine_mg }} mg{% elsif pick.protein_g %} · {{ pick.protein_g }} g protein{% endif %}</a>
+            </div>
+            <a class="link" href="{{ base }}collections/all.html?moment={{ d.moment }}">Shop {{ d.title | downcase }} {% render 'icon', name: 'arrow' %}</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="daypart__stage" aria-hidden="true">
+      {% for d in copy.daypart.items %}
+      <figure class="daypart__img {% if forloop.first %}is-on{% endif %}" data-dp-img="{{ forloop.index0 }}">
+        <img src="{{ base }}assets/img/{{ d.image }}" alt="" width="{{ d.w }}" height="{{ d.h }}" loading="lazy" decoding="async">
+        <figcaption><span class="dp-cap__time">{{ d.time }}</span> {{ d.title }}</figcaption>
+      </figure>
+      {% endfor %}
+      <span class="ph-tag">Stock placeholder</span>
+    </div>
+  </div>
+</section>

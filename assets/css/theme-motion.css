@@ -1,0 +1,79 @@
+/* Motion layer styles (GSAP + Lenis). Only active with html.motion. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.motion .reveal { transition: none; }
+.motion .hero__content > * { animation: none; }
+
+/* masked word reveals */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0 0.12em; margin: -0.06em 0 -0.12em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* header tucks away on the way down */
+.site-header { transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base), transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.site-header.is-hidden { transform: translateY(-110%); }
+
+/* product image zoom */
+.pdp__slide.can-zoom { cursor: zoom-in; }
+.pdp__slide img { transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pdp__slide.is-zoomed img { transform: scale(1.9); }
+
+/* ---------- round 6 critic fixes ---------- */
+
+/* Fuel Bomb tiles: flat flavour tone, the name set large, one tag */
+.ph-art { background: var(--ph-bg, var(--color-surface)); }
+.ph-art[data-tone='gold'] { --ph-bg: #EDE3C9; }
+.ph-art[data-tone='cocoa'] { --ph-bg: #E7DCD2; }
+.ph-art[data-tone='rose'] { --ph-bg: #F1E0DB; }
+.ph-art[data-tone='ink'] { --ph-bg: #ECE6DC; }
+.ph-art__ball, .ph-art__ball--tee {
+  width: auto; aspect-ratio: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  display: grid; gap: 10px; justify-items: center; text-align: center;
+}
+.ph-art__ball::before { content: attr(data-name); order: 2; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 34px); line-height: 1.08; letter-spacing: -0.02em; color: var(--color-ink); max-width: 9ch; }
+.ph-art__ball::after, .ph-art__ball--tee::after {
+  content: 'Goldrush'; display: block; position: static; order: 1; width: auto; height: auto; margin: 0; background: none;
+  font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-soft);
+}
+.fb-item__media .ph-art__ball::before { font-size: 14px; }
+.fb-item__media .ph-art__ball::after { font-size: 8px; letter-spacing: 0.1em; }
+.drawer__thumb .ph-art__ball::after, .rec__img .ph-art__ball::after, .drawer__xsell .ph-art__ball::after { display: none; }
+.pdp__slide .ph-art__ball::before { font-size: clamp(32px, 4vw, 56px); }
+
+/* readable captions */
+.ph-note { font-size: 13px; }
+.ph-tag { font-size: 12px; }
+.h1, .h2, .h3, .story-strip__line { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* advisor preview: answers are values, not buttons */
+.ap__a { padding: 0; background: none; color: var(--color-ink); font-weight: 600; font-size: var(--text-md); }
+
+/* blend picker: the gold ring appears only once the visitor engages */
+@media (min-width: 900px) {
+  .bp-grid:not(.is-engaged) .bp-card.is-active { border-color: transparent; box-shadow: none; }
+}
+
+/* reviews: quieter cards */
+.rev__item { border: 0; background: var(--color-surface); }
+
+/* product page: bigger gallery, slimmer reviews band */
+@media (min-width: 1024px) {
+  .pdp__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-9); }
+  .pdp__gallery { grid-template-columns: 72px minmax(0, 1fr); }
+  .pdp__thumbs button { width: 72px; }
+}
+.pdp__slide--pack img { padding: 2%; }
+.previews { padding: var(--space-8) 0; }
+
+/* sticky add to cart on desktop too: a floating pill */
+@media (min-width: 1024px) {
+  .sticky-atc {
+    display: flex; left: 50%; right: auto; bottom: var(--space-5); width: min(640px, calc(100% - 48px));
+    padding: 10px 10px 10px 28px; border: 1px solid var(--color-line); border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-panel); transform: translate(-50%, 160%);
+  }
+  .sticky-atc.is-visible { transform: translate(-50%, 0); }
+}

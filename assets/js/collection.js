@@ -43,6 +43,18 @@
     activeEl.hidden = !active.length;
   }
 
+  // counts per filter value, from the cards on the page
+  root.querySelectorAll('[data-filter]').forEach((b) => {
+    const g = b.dataset.filter, v = b.dataset.value;
+    const n = cards.filter((c) => matches(c, { range: [], level: [], goal: [], moment: [], [g]: [v] })).length;
+    const span = document.createElement('span');
+    span.className = 'chip__count';
+    span.textContent = n;
+    span.setAttribute('aria-label', n + ' products');
+    b.appendChild(span);
+    if (!n) b.disabled = true;
+  });
+
   let state = readState();
   apply(state);
 

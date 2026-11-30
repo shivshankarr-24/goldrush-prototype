@@ -11,7 +11,7 @@
           <h2 class="h3">Filter</h2>
           <button class="icon-btn" type="button" aria-label="Close filters" data-filters-close>{% render 'icon', name: 'close' %}</button>
         </div>
-        <div class="coll__groups">
+        <div class="coll__groups" data-lenis-prevent>
           <fieldset class="coll__group">
             <legend>Range</legend>
             <div class="chips">{% for r in ranges %}<button class="chip" type="button" aria-pressed="false" data-filter="range" data-value="{{ r.handle }}">{{ r.title }}</button>{% endfor %}</div>

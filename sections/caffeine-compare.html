@@ -1,0 +1,20 @@
+{% comment %} Caffeine compare chart: bars grow and numbers count up on scroll. {% endcomment %}
+<section class="section compare" aria-labelledby="cmp-title" data-compare>
+  <div class="container compare__grid">
+    <div class="compare__head">
+      <h2 class="h2" id="cmp-title" data-split>{{ copy.compare.heading }}</h2>
+      <p class="lede reveal">{{ copy.compare.subline }}</p>
+      <p class="small muted reveal compare__note">{{ copy.compare.note }}</p>
+    </div>
+    <ol class="compare__chart" aria-label="Caffeine per cup in milligrams">
+      {% for d in copy.compare.drinks %}
+      <li class="compare__row {% if d.ours %}is-ours{% endif %}">
+        <span class="compare__name"><b>{{ d.name }}</b><span>{{ d.detail }}</span></span>
+        <span class="compare__bar"><span class="compare__fill" style="--w: {{ d.mg | pct: 400 }}%" data-compare-fill></span></span>
+        <span class="compare__mg"><span data-count>{{ d.mg }}</span> mg</span>
+      </li>
+      {% endfor %}
+      <li class="compare__limit" aria-hidden="true"><span>400 mg a day</span></li>
+    </ol>
+  </div>
+</section>

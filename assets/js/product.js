@@ -89,6 +89,12 @@
     btn.classList.add('is-loading'); atc.disabled = true;
     try {
       await GR.cart.add({ handle: product.handle, quantity: s.quantity, options: { grind: s.grind, pack: s.pack }, selling_plan_weeks: s.weeks });
+      btn.classList.remove('is-loading');
+      const label = btn.textContent;
+      btn.textContent = 'Added ✓';
+      await new Promise((r) => setTimeout(r, 650));
+      btn.textContent = label;
+      update();
       GR.openCart();
     } catch (err) {
       GR.toast(err.message, { error: true });
@@ -103,11 +109,11 @@
   const buy = root.querySelector('[data-buy]');
   const mq = matchMedia('(max-width: 1023px)');
   new IntersectionObserver(([en]) => {
-    const show = mq.matches && !en.isIntersecting && en.boundingClientRect.top < 0;
+    const show = !en.isIntersecting && en.boundingClientRect.top < 0;
     stickyBar.classList.toggle('is-visible', show);
     stickyBar.setAttribute('aria-hidden', !show);
     stickyBtn.tabIndex = show ? 0 : -1;
-    document.body.classList.toggle('has-sticky-atc', show);
+    document.body.classList.toggle('has-sticky-atc', show && mq.matches);
   }).observe(buy);
 
   // review button placeholder

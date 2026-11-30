@@ -1,0 +1,12 @@
+{% comment %} Claims marquee. CSS runs the loop; with motion on, GSAP speeds it up with scroll velocity. {% endcomment %}
+<section class="marquee" aria-label="What goes into Goldrush" data-marquee>
+  <p class="visually-hidden">{{ copy.marquee.items | join: ', ' }}</p>
+  <div class="marquee__track" aria-hidden="true" data-marquee-track>
+    <ul class="marquee__group">
+      {% for item in copy.marquee.items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    <ul class="marquee__group">
+      {% for item in copy.marquee.items %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>

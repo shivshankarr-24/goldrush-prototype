@@ -110,6 +110,125 @@
       "promise_heading": "Nothing extra. Ever.",
       "cta_heading": "Ready to rush?",
       "cta_button": "Find your fuel"
+    },
+    "marquee": {
+      "items": [
+        "100% coffee",
+        "No additives",
+        "Roasted in Bengaluru",
+        "Five origins",
+        "3,000+ hours of R&D",
+        "#Gritofachampion"
+      ]
+    },
+    "compare": {
+      "heading": "How hard it hits.",
+      "subline": "Caffeine per cup, next to the café menu.",
+      "note": "Café values from the Goldrush caffeine calculator. 400 mg a day is the limit commonly cited for healthy adults.",
+      "drinks": [
+        {
+          "name": "Espresso",
+          "detail": "30 ml",
+          "mg": 64
+        },
+        {
+          "name": "Americano",
+          "detail": "240 ml",
+          "mg": 96
+        },
+        {
+          "name": "Latte",
+          "detail": "240 ml",
+          "mg": 154
+        },
+        {
+          "name": "Tiger",
+          "detail": "Goldrush",
+          "mg": 191,
+          "ours": true
+        },
+        {
+          "name": "Jordan",
+          "detail": "Goldrush",
+          "mg": 287,
+          "ours": true
+        },
+        {
+          "name": "Bolt",
+          "detail": "Goldrush",
+          "mg": 382,
+          "ours": true
+        }
+      ]
+    },
+    "daypart": {
+      "heading": "Built for your day.",
+      "subline": "Three moments. Three ways to fuel.",
+      "items": [
+        {
+          "time": "5:30 am",
+          "moment": "pre-workout",
+          "title": "Pre-workout",
+          "line": "The 30 minutes before. One cup of Bolt, then go.",
+          "pick": "inspired-by-bolt",
+          "image": "moment-preworkout.webp",
+          "w": 1200,
+          "h": 801,
+          "alt": "Runner lacing a shoe on a wooden bench"
+        },
+        {
+          "time": "9:00 am",
+          "moment": "deep-work",
+          "title": "Deep work",
+          "line": "Long blocks, clear head. Tiger keeps it steady.",
+          "pick": "inspired-by-tiger",
+          "image": "moment-deepwork.webp",
+          "w": 1000,
+          "h": 1333,
+          "alt": "Laptop and a cup of coffee on a bed in morning light"
+        },
+        {
+          "time": "6:30 pm",
+          "moment": "recovery",
+          "title": "Recovery",
+          "line": "Protein when it counts. No caffeine after dark.",
+          "pick": "golden-protein-ball",
+          "image": "moment-recovery.webp",
+          "w": 1000,
+          "h": 1500,
+          "alt": "Athlete stretching on a studio floor"
+        }
+      ]
+    },
+    "stats": {
+      "heading": "The numbers behind the rush.",
+      "cards": [
+        {
+          "value": 382,
+          "unit": "mg",
+          "label": "caffeine in one cup of Bolt",
+          "speed": -18
+        },
+        {
+          "value": 20,
+          "unit": "g",
+          "label": "protein in a Golden Protein Ball serving",
+          "speed": 14
+        },
+        {
+          "value": 5,
+          "unit": "",
+          "label": "origins, from Kenya to India",
+          "speed": -8
+        },
+        {
+          "value": 3000,
+          "unit": "+",
+          "label": "hours of R&D before launch",
+          "speed": 22,
+          "format": "thousands"
+        }
+      ]
     }
   },
   "timeline": [

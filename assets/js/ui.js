@@ -239,7 +239,7 @@
     ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' })
     : null;
   GR.reveal = (root = document) => $$('.reveal:not(.is-in)', root).forEach((el) => (io ? io.observe(el) : el.classList.add('is-in')));
-  GR.reveal();
+  if (!document.documentElement.classList.contains('motion')) GR.reveal();
 
   // ---------- newsletter ----------
   $$('[data-newsletter]').forEach((form) => {

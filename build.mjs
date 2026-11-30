@@ -324,10 +324,11 @@ function build() {
   const css = readdirSync(join(ROOT, 'assets/css'));
   const order = ['tokens.css', 'base.css', 'components.css'];
   bundle(join(ROOT, 'assets/css'), [...order, ...css.filter((f) => !order.includes(f)).sort()], 'assets/theme.css');
-  const js = ['cart.js', 'ui.js', 'blend-picker.js', 'collection.js', 'product.js', 'advisor.js'];
+  const js = ['cart.js', 'ui.js', 'blend-picker.js', 'collection.js', 'product.js', 'advisor.js', 'motion.js'];
   bundle(join(ROOT, 'assets/js'), js, 'assets/theme.js');
   copyDir(join(ROOT, 'assets/img'), join(DIST, 'assets/img'));
   copyDir(join(ROOT, 'assets/fonts'), join(DIST, 'assets/fonts'));
+  copyDir(join(ROOT, 'assets/vendor'), join(DIST, 'assets/vendor'));
   mkdirSync(join(DIST, 'data'), { recursive: true });
   copyFileSync(join(ROOT, 'data/products.json'), join(DIST, 'data/products.json'));
   // client preview: keep it out of search engines

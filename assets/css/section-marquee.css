@@ -1,0 +1,13 @@
+.marquee { overflow: hidden; padding: var(--space-6) 0; border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); background: var(--color-bg); }
+.marquee__track { display: flex; width: max-content; animation: marquee 48s linear infinite; will-change: transform; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; flex: none; }
+.marquee__group li {
+  display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--font-display); font-size: clamp(28px, 4vw, 48px); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-ink);
+}
+.marquee__group li::after { content: ''; width: 10px; height: 10px; margin: 0 clamp(24px, 3vw, 48px); border-radius: 50%; background: var(--color-accent); flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+/* GSAP drives it when motion is on */
+.motion .marquee__track { animation: none; }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
