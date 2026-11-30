@@ -9,7 +9,7 @@
     </div>
     <div class="fb__list">
       {% for p in fuel_bombs %}
-      <article class="fb-item reveal" data-card>
+      <article class="fb-item reveal reveal--x" data-card>
         <div class="fb-item__media">
           {% if p.image %}<img src="{{ base }}assets/img/{{ p.image }}" alt="{{ p.image_alt }}" width="240" height="300" loading="lazy" decoding="async">{% else %}<div class="ph-art" data-tone="{{ p.placeholder_tone }}"><span class="ph-art__ball" data-name="{{ p.short_name }}"></span></div>{% endif %}
           <span class="ph-tag">Packshot to come</span>

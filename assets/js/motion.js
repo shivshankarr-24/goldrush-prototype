@@ -91,13 +91,18 @@
 
   // ---------- header hides on the way down, returns on the way up ----------
   const header = $('[data-header]');
-  if (header && lenis) {
-    lenis.on('scroll', ({ scroll, direction }) => {
+  // native scroll speed, shared by the header, the marquee and the progress line (works for touch too)
+  const scrollState = { y: scrollY, v: 0, t: performance.now() };
+  window.addEventListener('scroll', () => {
+    const now = performance.now(), dy = scrollY - scrollState.y;
+    scrollState.v = dy / Math.max(16, now - scrollState.t);
+    scrollState.y = scrollY; scrollState.t = now;
+    if (header) {
       const busy = header.classList.contains('is-searching') || (GR.layerName && GR.layerName());
-      if (direction === 1 && scroll > 640 && !busy) header.classList.add('is-hidden');
-      else if (direction === -1 || scroll < 640) header.classList.remove('is-hidden');
-    });
-  }
+      if (dy > 2 && scrollY > 520 && !busy) header.classList.add('is-hidden');
+      else if (dy < -2 || scrollY < 520) header.classList.remove('is-hidden');
+    }
+  }, { passive: true });
 
   // ---------- split headings into masked words ----------
   function split(el) {
@@ -117,11 +122,12 @@
 
   // ---------- reveals ----------
   gsap.set('.reveal', { opacity: 0, y: 36 });
+  gsap.set('.reveal--x', { y: 0, x: 48 });
   let batch = [], flushTimer = null;
   const flush = () => {
     const els = batch; batch = []; flushTimer = null;
     els.forEach((e) => e.classList.add('is-in'));
-    gsap.to(els, { opacity: 1, y: 0, duration: 1.2, ease: EASE, stagger: 0.09, overwrite: true });
+    gsap.to(els, { opacity: 1, y: 0, x: 0, duration: 1.2, ease: EASE, stagger: 0.09, overwrite: true });
   };
   $$('.reveal').forEach((el) => seen(el, () => { batch.push(el); if (!flushTimer) flushTimer = setTimeout(flush, 30); }));
 
@@ -183,7 +189,7 @@
     const track = $('[data-marquee-track]', m);
     const loop = gsap.to(track, { xPercent: -50, duration: 48, ease: 'none', repeat: -1 });
     let boost = 1, hover = false;
-    if (lenis) lenis.on('scroll', ({ velocity }) => { boost = 1 + Math.min(Math.abs(velocity) * 0.06, 3.5); });
+    window.addEventListener('scroll', () => { boost = 1 + Math.min(Math.abs(scrollState.v) * 1.6, 3.5); }, { passive: true });
     gsap.ticker.add(() => {
       const target = hover ? 0 : boost;
       loop.timeScale(loop.timeScale() + (target - loop.timeScale()) * 0.06);
@@ -233,6 +239,66 @@
     new MutationObserver(() => gsap.fromTo(b, { opacity: 0.55 }, { opacity: 1, duration: 0.45, ease: 'power2.out', overwrite: true })).observe(b, { childList: true, characterData: true, subtree: true });
   });
 
+  // ---------- reading progress: a thin gold line under the header ----------
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
+
+  // ---------- hero keeps breathing after the intro ----------
+  const heroImg = $('.hero__media img');
+  if (heroImg) gsap.to(heroImg, { scale: 1.06, duration: 14, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 3 });
+
+  // ---------- phones and tablets ----------
+  mm.add('(max-width: 899px)', () => {
+    // stats: the photo settles and the cards rise at different speeds
+    $$('[data-stats]').forEach((sec) => {
+      gsap.fromTo($('[data-stats-img]', sec), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: $('.stats__media', sec), start: 'top bottom', end: 'bottom top', scrub: true } });
+      $$('.stat-card', sec).forEach((card, i) => gsap.fromTo(card, { y: 40 + i * 14 }, { y: 0, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'top 55%', scrub: true } }));
+    });
+    // photos drift inside their frames
+    $$('.dp-item__media-mobile img, .tl__media img, .sub__media img, .ab-src__media img, .moment img').forEach((img) => {
+      gsap.fromTo(img, { yPercent: -7, scale: 1.14 }, { yPercent: 7, scale: 1.14, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    // product cards tilt up into place as they arrive
+    $$('.card__media, .bp-card__media').forEach((m) => {
+      gsap.fromTo(m, { rotateX: 8, transformPerspective: 900, transformOrigin: '50% 100%' }, { rotateX: 0, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'top 60%', scrub: true } });
+    });
+  });
+
+  // horizontal rails: the card in view lifts, its neighbours rest
+  $$('.rail').forEach((rail) => {
+    const items = [...rail.children];
+    const rio = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('is-centered', en.intersectionRatio > 0.6)), { root: rail, threshold: [0, 0.6, 1] });
+    items.forEach((it) => rio.observe(it));
+  });
+
+  // blend picker on phones: swipe between blends, panels slide in
+  $$('[data-blend-picker]').forEach((root) => {
+    const grid = $('.bp-grid', root);
+    const tabs = $$('[data-blend-tab]', root);
+    let x0 = null, y0 = null;
+    grid.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    grid.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      const next = tabs[Math.max(0, Math.min(tabs.length - 1, i + (dx < 0 ? 1 : -1)))];
+      if (next && next !== tabs[i]) { grid.dataset.dir = dx < 0 ? 'next' : 'prev'; next.click(); }
+    }, { passive: true });
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      if (!matchMedia('(max-width: 899px)').matches) return;
+      const panel = $('[data-blend-panel="' + t.dataset.blendTab + '"]', root);
+      const dir = grid.dataset.dir === 'prev' ? -1 : 1;
+      delete grid.dataset.dir;
+      gsap.fromTo(panel, { x: 36 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: EASE, overwrite: true });
+      gsap.fromTo($('.bp-card__mg [data-count], .bp-card__mg', panel), { y: 14, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.6, ease: EASE, delay: 0.08 });
+    }));
+  });
+
   // ---------- soft page transitions between templates ----------
   const main = $('#main');
   gsap.fromTo(main, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' });
@@ -248,6 +314,9 @@
   window.addEventListener('pageshow', (e) => { if (e.persisted) gsap.set(main, { opacity: 1, y: 0 }); });
 
   // layout can shift once fonts and images settle
+  // re-measure scroll positions whenever the page height changes (images, accordion panels, fonts)
+  let rh = document.body.offsetHeight, rt = null;
+  new ResizeObserver(() => { const h = document.body.offsetHeight; if (Math.abs(h - rh) < 2) return; rh = h; clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 150); }).observe(document.body);
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
