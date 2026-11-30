@@ -134,7 +134,7 @@
 
   function thumb(i) {
     return i.image ? `<img src="${BASE}${i.image}" alt="" width="80" height="96" loading="lazy">`
-      : `<div class="ph-art" data-tone="${i.placeholder_tone || 'gold'}"><span class="ph-art__ball"></span></div>`;
+      : `<div class="ph-art" data-tone="${i.placeholder_tone || 'gold'}"><span class="ph-art__ball" data-name="${esc(i.product_title.replace(/ Ball$/, ''))}"></span></div>`;
   }
   async function renderCart(cart) {
     const d = await GR.data;

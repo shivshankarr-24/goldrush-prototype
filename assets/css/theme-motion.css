@@ -77,3 +77,34 @@ p { text-wrap: pretty; }
   }
   .sticky-atc.is-visible { transform: translate(-50%, 0); }
 }
+
+/* ---------- round 7 polish ---------- */
+/* stat cards: hairline, no shadow; two per side so the runner stays clear */
+.stat-card { box-shadow: none; border: 1px solid rgba(20, 20, 20, 0.08); background: rgba(250, 248, 244, 0.92); }
+@media (min-width: 900px) {
+  .stat-card--1 { left: 4%; top: 9%; right: auto; bottom: auto; }
+  .stat-card--3 { left: 4%; bottom: 9%; top: auto; right: auto; }
+  .stat-card--2 { right: 4%; top: 13%; left: auto; bottom: auto; }
+  .stat-card--4 { right: 4%; bottom: 13%; top: auto; left: auto; }
+}
+/* marquee: quieter type, smaller marks */
+.marquee { padding: var(--space-5) 0; }
+.marquee__group li { font-size: clamp(24px, 2.6vw, 34px); }
+.marquee__group li::after { width: 6px; height: 6px; margin: 0 clamp(28px, 4vw, 64px); }
+/* cart: a thin progress line */
+.drawer__meter { height: 3px; }
+/* chart labels */
+.compare__name b { font-size: 15px; }
+.compare__name span, .compare__mg { font-size: 14px; }
+
+/* subscription photo: taller than its frame so the parallax never shows an edge */
+.sub__media img { height: 112%; margin-top: -6%; }
+/* cart thumbnails for pending packshots */
+.drawer__thumb .ph-art { padding: 8%; }
+.drawer__thumb .ph-art__ball::before { font-size: 11px; max-width: 7ch; }
+/* complete your stack: smaller tiles than the product's own image */
+@media (min-width: 1024px) { .stack__cards { grid-template-columns: repeat(3, minmax(0, 260px)); justify-content: start; } }
+/* prices read first in the card meta */
+.card__meta .price { color: var(--color-ink); font-size: 15px; }
+.drawer__plan { align-items: flex-start; }
+.drawer__plan::before { flex: none; margin-top: 0.55em; }
