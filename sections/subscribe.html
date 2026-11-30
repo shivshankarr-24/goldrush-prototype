@@ -1,0 +1,34 @@
+<section class="section subscribe" id="subscribe" aria-labelledby="sub-title">
+  <div class="container sub">
+    <div class="sub__media reveal">
+      <img src="{{ base }}assets/img/brew-aeropress-tall.webp" alt="Hot water poured into an Aeropress" width="1000" height="1498" loading="lazy" decoding="async">
+      <span class="ph-tag">Stock placeholder</span>
+    </div>
+    <div class="sub__copy reveal">
+      <h2 class="h2" id="sub-title">{{ copy.subscribe.heading }}</h2>
+      <p class="lede">{{ copy.subscribe.subline }}</p>
+
+      <p class="display-number sub__save">{{ shop.subscription_discount_pct }}%<span class="unit">off every bag</span></p>
+
+      <dl class="sub__steps">
+        <div>
+          <dt>Blends</dt>
+          <dd class="chips">{% for p in coffees %}<span class="chip">{{ p.short_name }} {{ p.caffeine_mg }} mg</span>{% endfor %}</dd>
+        </div>
+        <div>
+          <dt>Grind</dt>
+          <dd class="chips">{% for g in coffees.first.options.grind %}<span class="chip">{{ g }}</span>{% endfor %}</dd>
+        </div>
+        <div>
+          <dt>Rhythm</dt>
+          <dd class="chips">{% for f in shop.subscription_frequencies %}<span class="chip">{{ f.label }}</span>{% endfor %}</dd>
+        </div>
+      </dl>
+
+      <div class="sub__actions">
+        <a class="btn" href="{{ base }}products/inspired-by-jordan.html?plan=subscribe">{{ copy.subscribe.button }}</a>
+        <p class="small muted">Skip, pause or cancel any time.</p>
+      </div>
+    </div>
+  </div>
+</section>

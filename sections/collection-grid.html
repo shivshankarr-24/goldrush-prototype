@@ -1,0 +1,70 @@
+<section class="coll" data-collection aria-label="Products">
+  <div class="container">
+    <div class="coll__bar">
+      <button class="btn btn--secondary btn--small coll__filter-btn" type="button" aria-expanded="false" aria-controls="filters" data-filters-open>{% render 'icon', name: 'filter' %} Filter <span data-filter-count></span></button>
+      <p class="small muted" data-result-count aria-live="polite"></p>
+    </div>
+
+    <div class="coll__layout">
+      <aside class="coll__filters" id="filters" role="dialog" aria-modal="true" aria-label="Filters" hidden data-filter-panel>
+        <div class="coll__filters-head">
+          <h2 class="h3">Filter</h2>
+          <button class="icon-btn" type="button" aria-label="Close filters" data-filters-close>{% render 'icon', name: 'close' %}</button>
+        </div>
+        <div class="coll__groups">
+          <fieldset class="coll__group">
+            <legend>Range</legend>
+            <div class="chips">{% for r in ranges %}<button class="chip" type="button" aria-pressed="false" data-filter="range" data-value="{{ r.handle }}">{{ r.title }}</button>{% endfor %}</div>
+          </fieldset>
+          <fieldset class="coll__group">
+            <legend>Caffeine</legend>
+            <div class="chips">{% for l in caffeine_levels %}<button class="chip" type="button" aria-pressed="false" data-filter="level" data-value="{{ l.handle }}" data-label="{{ l.title }} caffeine">{{ l.title }}<span class="coll__note">{{ l.note }}</span></button>{% endfor %}</div>
+          </fieldset>
+          <fieldset class="coll__group">
+            <legend>Goal</legend>
+            <div class="chips">{% for g in goals %}<button class="chip" type="button" aria-pressed="false" data-filter="goal" data-value="{{ g.handle }}">{{ g.title }}</button>{% endfor %}</div>
+          </fieldset>
+          <fieldset class="coll__group">
+            <legend>Moment</legend>
+            <div class="chips">{% for m in moments %}<button class="chip" type="button" aria-pressed="false" data-filter="moment" data-value="{{ m.handle }}">{{ m.title }}</button>{% endfor %}</div>
+          </fieldset>
+        </div>
+        <div class="coll__filters-foot">
+          <button class="btn btn--block" type="button" data-filters-close>Show results</button>
+        </div>
+      </aside>
+
+      <div class="coll__main">
+        <div class="coll__active chips" data-active-filters hidden></div>
+        <div class="grid-products">
+          {% for p in sellable %}
+            {% render 'product-card', product: p %}
+            {% if forloop.index == 3 %}
+            <article class="card bundle-tile reveal" data-bundle-tile>
+              <div class="bundle-tile__inner">
+                <p class="h3">Build your stack.</p>
+                <p class="small">A blend, a grind and a Fuel Bomb plan, matched to your training.</p>
+                <button class="btn" type="button" data-advisor-open>Ask the advisor</button>
+              </div>
+            </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="coll__soon">
+          <h2 class="h3">Coming soon.</h2>
+          <div class="grid-products coll__soon-grid">
+            {% for p in coming_soon %}{% render 'product-card', product: p %}{% endfor %}
+          </div>
+        </div>
+        <div class="coll__empty" data-empty hidden>
+          <p class="h3">Nothing matches that mix.</p>
+          <p class="muted">Try fewer filters, or let the advisor pick for you.</p>
+          <div class="coll__empty-actions">
+            <button class="btn btn--secondary" type="button" data-clear-filters>Clear filters</button>
+            <button class="btn" type="button" data-advisor-open>Find your fuel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

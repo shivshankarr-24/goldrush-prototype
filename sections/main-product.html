@@ -1,0 +1,94 @@
+<section class="pdp" data-product="{{ product.handle }}" aria-labelledby="pdp-title">
+  <div class="container pdp__grid">
+    <div class="pdp__gallery" data-gallery>
+      <div class="pdp__slides" data-slides tabindex="0" aria-label="Product images, swipe for more">
+        {% if product.image %}
+          <figure class="pdp__slide pdp__slide--pack"><img src="{{ base }}assets/img/{{ product.image }}" alt="{{ product.image_alt }}" width="1200" height="840" fetchpriority="high"></figure>
+          {% if product.image2 %}<figure class="pdp__slide pdp__slide--label"><img src="{{ base }}assets/img/{{ product.image2 }}" alt="{{ product.image2_alt }}" width="800" height="978" loading="lazy"></figure>{% endif %}
+          {% for l in product.lifestyle %}<figure class="pdp__slide pdp__slide--life"><img src="{{ base }}assets/img/{{ l }}" alt="{{ product.display_name }} in use" width="1200" height="900" loading="lazy"><span class="ph-tag">Stock placeholder</span></figure>{% endfor %}
+        {% else %}
+          <figure class="pdp__slide"><div class="ph-art" data-tone="{{ product.placeholder_tone }}"><span class="ph-art__ball" data-name="{{ product.display_name }}"></span></div><span class="ph-tag">Packshot to come</span></figure>
+          <figure class="pdp__slide pdp__slide--life"><img src="{{ base }}assets/img/moment-recovery.webp" alt="Athlete stretching after training" width="1000" height="1500" loading="lazy"><span class="ph-tag">Stock placeholder</span></figure>
+        {% endif %}
+      </div>
+      <div class="pdp__thumbs" role="tablist" aria-label="Choose image" data-thumbs></div>
+      <div class="pdp__dots" aria-hidden="true" data-dots></div>
+    </div>
+
+    <div class="pdp__info">
+      <nav class="crumbs xs muted" aria-label="Breadcrumb"><a href="{{ base }}index.html">Home</a> <span aria-hidden="true">/</span> <a href="{{ base }}collections/all.html?range={{ product.range }}">{{ product.range_label }}</a></nav>
+      <h1 class="h2 pdp__title" id="pdp-title">{{ product.display_name }}</h1>
+      <p class="pdp__tagline">{{ product.tagline }}{% if product.pack %} · {{ product.pack }}{% endif %}</p>
+      <div class="pdp__rating small muted">{% if product.rating %}<span class="stars">{{ product.rating | stars }}</span> {{ product.rating }}{% else %}New. No reviews yet.{% endif %}</div>
+
+      <div class="pdp__keyline">
+        {% if product.caffeine_mg %}
+          <p class="display-number">{{ product.caffeine_mg }}<span class="unit">mg caffeine per cup</span></p>
+        {% elsif product.protein_g %}
+          <p class="display-number">{{ product.protein_g }}<span class="unit">g protein {{ product.protein_basis }}</span></p>
+        {% else %}
+          <p class="lede">Protein per serving to confirm.</p>
+        {% endif %}
+      </div>
+
+      <form class="pdp__form" data-product-form novalidate>
+        {% if product.options.grind %}
+        <fieldset class="option">
+          <legend class="option__label"><span>Grind</span><b data-selected="grind">{{ product.options.grind.first }}</b></legend>
+          <div class="pills">
+            {% for g in product.options.grind %}<label class="pill"><input type="radio" name="grind" value="{{ g }}" {% if forloop.first %}checked{% endif %}><span>{{ g }}</span></label>{% endfor %}
+          </div>
+        </fieldset>
+        {% endif %}
+        {% if product.options.pack %}
+        <fieldset class="option">
+          <legend class="option__label"><span>Pack</span><b data-selected="pack">{{ product.options.pack.first }}</b></legend>
+          <div class="pills">
+            {% for k in product.options.pack %}<label class="pill"><input type="radio" name="pack" value="{{ k }}" {% if forloop.first %}checked{% endif %} {% if product.unavailable.pack contains k %}disabled aria-describedby="soldout-{{ forloop.index }}"{% endif %}><span>{{ k }}</span></label>{% if product.unavailable.pack contains k %}<span class="visually-hidden" id="soldout-{{ forloop.index }}">Sold out</span>{% endif %}{% endfor %}
+          </div>
+        </fieldset>
+        {% endif %}
+
+        <fieldset class="purchase">
+          <legend class="visually-hidden">Purchase type</legend>
+          <label class="purchase__opt">
+            <input type="radio" name="plan" value="once" checked>
+            <span><span class="purchase__title">One-time</span></span>
+            <span class="price">{{ product.price | money }}</span>
+          </label>
+          <label class="purchase__opt">
+            <input type="radio" name="plan" value="subscribe">
+            <span><span class="purchase__title">Subscribe and save</span><br><span class="purchase__save">Save {{ shop.subscription_discount_pct }}% · skip or cancel any time</span></span>
+            <span class="price">{{ product.sub_price | money }}</span>
+            <span class="purchase__freq" data-freq-wrap hidden>
+              <select class="select" id="freq" name="freq" aria-label="Delivery frequency">
+                {% for f in shop.subscription_frequencies %}<option value="{{ f.value }}" {% if f.value == 4 %}selected{% endif %}>{{ f.label }}</option>{% endfor %}
+              </select>
+            </span>
+          </label>
+        </fieldset>
+
+        <div class="pdp__buy" data-buy>
+          <div class="qty" data-qty-wrap>
+            <button type="button" aria-label="Decrease quantity" data-step="-1">−</button>
+            <input type="number" name="quantity" value="1" min="1" max="99" aria-label="Quantity" data-qty>
+            <button type="button" aria-label="Increase quantity" data-step="1">+</button>
+          </div>
+          <button class="btn pdp__atc" type="submit" data-atc>Add to cart · {{ product.price | money }}</button>
+        </div>
+        <p class="small muted pdp__ship">Free shipping over {{ shop.free_shipping_threshold | money }}. Ships from Bengaluru.</p>
+      </form>
+
+      <p class="pdp__summary">{{ product.summary }}</p>
+    </div>
+  </div>
+
+  <div class="sticky-atc" data-sticky-atc aria-hidden="true">
+    <div class="sticky-atc__info">
+      <b>{{ product.short_name }}</b>
+      <span class="small muted" data-sticky-variant></span>
+    </div>
+    <button class="btn" type="button" tabindex="-1" data-sticky-btn>Add · {{ product.price | money }}</button>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</section>

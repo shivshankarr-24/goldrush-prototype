@@ -1,0 +1,22 @@
+<section class="section ab-ath" id="athletes" aria-labelledby="aa-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="h2" id="aa-title">Athletes and community.</h2>
+      <p class="ph-note">{{ copy.athletes.status }}</p>
+    </div>
+    <div class="ab-ath__grid">
+      {% for a in athletes %}
+      <figure class="ab-ath__person reveal">
+        <div class="athlete__portrait" role="img" aria-label="Portrait of {{ a.name }}, photo pending permission"><span class="athlete__initials" aria-hidden="true">{{ a.initials }}</span><span class="ph-tag">Photo pending permission</span></div>
+        <blockquote class="athlete__quote">“{{ a.quote }}”</blockquote>
+        <figcaption><b>{{ a.name }}</b> <span class="muted">{{ a.role }}</span></figcaption>
+      </figure>
+      {% endfor %}
+      <ul class="ab-ath__links reveal">
+        <li><a href="#"><span class="h3">Athlete program</span><span class="muted small">Fuel and support for competing athletes.</span>{% render 'icon', name: 'arrow' %}</a></li>
+        <li><a href="#"><span class="h3">Camps</span><span class="muted small">Train and brew with the team.</span>{% render 'icon', name: 'arrow' %}</a></li>
+        <li><a href="#"><span class="h3">Events</span><span class="muted small">Runs, rides and masterclasses in Bengaluru.</span>{% render 'icon', name: 'arrow' %}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

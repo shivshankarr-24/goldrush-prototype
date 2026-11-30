@@ -1,0 +1,13 @@
+<section class="section pnotes" aria-labelledby="pn-title">
+  <div class="container pnotes__grid">
+    <h2 class="h2 reveal" id="pn-title">Tastes like.</h2>
+    <ul class="pnotes__notes reveal">
+      {% for n in product.tasting_notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+    <dl class="pnotes__facts reveal">
+      <div><dt>Roast</dt><dd>{{ product.roast }}</dd></div>
+      <div><dt>Origin</dt><dd>{% if product.origin.size > 0 %}{{ product.origin | join: ', ' }}{% else %}<span class="ph-note">{{ product.origin_status }}</span>{% endif %}</dd></div>
+      {% if product.claims_extra %}<div><dt>Bean</dt><dd>{{ product.claims_extra | join: ', ' }}</dd></div>{% endif %}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<section class="section reviews" aria-labelledby="rev-title">
+  <div class="container rev">
+    <div class="rev__summary reveal">
+      <h2 class="h2" id="rev-title">{{ copy.reviews.heading }}</h2>
+      <p class="display-number rev__avg">{{ reviews.average }}</p>
+      <p class="rating"><span class="stars" aria-hidden="true">{{ reviews.average | stars }}</span><span class="visually-hidden">{{ reviews.average }} out of 5</span></p>
+      <p class="ph-note">{{ copy.reviews.status }}</p>
+    </div>
+    <ul class="rev__list">
+      {% for r in reviews.items %}
+      <li class="rev__item reveal">
+        <blockquote>“{{ r.text }}”</blockquote>
+        <p class="small"><b>{{ r.author }}</b></p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

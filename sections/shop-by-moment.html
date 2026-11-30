@@ -1,0 +1,22 @@
+<section class="section moments" aria-labelledby="moments-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="h2" id="moments-title">{{ copy.moments.heading }}</h2>
+    </div>
+    <ul class="moments__grid">
+      {% for m in moments %}
+      <li class="reveal">
+        <a class="moment" href="{{ base }}collections/all.html?moment={{ m.handle }}">
+          <img src="{{ base }}assets/img/{{ m.image }}" alt="{{ m.alt }}" width="{{ m.w }}" height="{{ m.h }}" loading="lazy" decoding="async">
+          <span class="moment__scrim" aria-hidden="true"></span>
+          <span class="moment__text">
+            <span class="moment__title">{{ m.title }}</span>
+            <span class="moment__line">{{ m.line }}</span>
+          </span>
+          <span class="moment__go" aria-hidden="true">{% render 'icon', name: 'arrow' %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

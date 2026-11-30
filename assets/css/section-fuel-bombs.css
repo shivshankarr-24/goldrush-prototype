@@ -1,0 +1,33 @@
+.fb { display: grid; gap: var(--space-8); }
+.fb__intro { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+.fb__big { margin: var(--space-3) 0 var(--space-2); }
+.fb__list { display: grid; gap: var(--space-3); }
+.fb-item {
+  position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-4); align-items: center;
+  padding: var(--space-3); padding-right: var(--space-4); border-radius: var(--radius-card); background: var(--color-bg);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.fb-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.fb-item__media { position: relative; aspect-ratio: 1; border-radius: 12px; background: var(--color-surface); overflow: hidden; }
+.fb-item__media .ph-art { padding: 18%; }
+.fb-item__media .ph-art { padding: 10%; }
+.fb-item__media .ph-art__ball { width: 62%; padding: 6%; }
+.fb-item__media .ph-art__ball::before { font-size: 11px; }
+.fb-item__media .ph-tag { display: none; }
+.fb-item__body { display: grid; gap: 4px; min-width: 0; }
+.fb-item__name { font-size: var(--text-lg); font-weight: 500; line-height: 1.25; }
+.fb-item__name a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.fb-item__name a:focus-visible { box-shadow: none; }
+.fb-item__name a:focus-visible::after { box-shadow: var(--focus-ring); }
+.fb-item__body .ph-note { margin-left: 4px; }
+.fb-item__foot { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-top: 4px; font-size: var(--text-sm); }
+.fb-item__num b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: -0.01em; }
+.fb-item__add { position: relative; z-index: 1; grid-column: 1 / -1; }
+@media (min-width: 600px) {
+  .fb-item { grid-template-columns: 120px minmax(0, 1fr) auto; }
+  .fb-item__add { grid-column: auto; }
+}
+@media (min-width: 1024px) {
+  .fb { grid-template-columns: 5fr 7fr; gap: var(--space-10); align-items: center; }
+  .fb-item { grid-template-columns: 140px minmax(0, 1fr) auto; padding: var(--space-4); padding-right: var(--space-5); gap: var(--space-5); }
+}

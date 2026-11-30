@@ -1,0 +1,15 @@
+<section class="section section--surface ab-src" aria-labelledby="src-title">
+  <div class="container ab-src__grid">
+    <div class="ab-src__copy reveal">
+      <h2 class="h2" id="src-title">{{ copy.about.sourcing_heading }}</h2>
+      <p class="display-number">{{ origins.size }}<span class="unit">origins</span></p>
+      <ul class="ab-src__list">
+        {% for o in origins %}<li>{{ o.country }}</li>{% endfor %}
+      </ul>
+    </div>
+    <figure class="ab-src__media reveal">
+      <img src="{{ base }}assets/img/origin-cherries.webp" alt="Ripe red and green coffee cherries on the branch" width="2000" height="1334" loading="lazy" decoding="async">
+      <span class="ph-tag">Stock placeholder</span>
+    </figure>
+  </div>
+</section>

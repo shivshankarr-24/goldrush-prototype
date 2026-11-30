@@ -1,0 +1,10 @@
+<section class="section section--surface ab-prom" aria-labelledby="prom-title">
+  <div class="container ab-prom__inner reveal">
+    <h2 class="h2" id="prom-title">{{ copy.about.promise_heading }}</h2>
+    <ul class="chips ab-prom__chips">
+      {% for c in claims %}<li class="chip chip--solid">{{ c }}</li>{% endfor %}
+    </ul>
+    <p class="small muted">FSSAI Lic. No. {{ shop.fssai_number }}</p>
+    <p class="ph-note">{{ shop.fssai_status }}</p>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<section class="section section--surface athletes" aria-labelledby="ath-title">
+  <div class="container">
+    <div class="section-head section-head--split reveal">
+      <div class="stack-3">
+        <h2 class="h2" id="ath-title">{{ copy.athletes.heading }}</h2>
+        <p class="ph-note">{{ copy.athletes.status }}</p>
+      </div>
+      <a class="link" href="{{ base }}pages/about.html#athletes">Athlete program {% render 'icon', name: 'arrow' %}</a>
+    </div>
+    <ul class="rail athletes__rail">
+      {% for a in athletes %}
+      <li class="athlete reveal">
+        <div class="athlete__portrait" role="img" aria-label="Portrait of {{ a.name }}, photo pending permission">
+          <span class="athlete__initials" aria-hidden="true">{{ a.initials }}</span>
+          <span class="ph-tag">Photo pending permission</span>
+        </div>
+        <figure class="athlete__body">
+          <blockquote class="athlete__quote">“{{ a.quote }}”</blockquote>
+          <figcaption><b>{{ a.name }}</b><span class="muted">{{ a.role }}</span></figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+      <li class="athlete athlete--program reveal">
+        <img class="athlete__program-img" src="{{ base }}assets/img/group-run.webp" alt="A group of runners on an open road" width="1200" height="734" loading="lazy" decoding="async">
+        <div class="athlete__program">
+          <p class="h3">Train with us.</p>
+          <p class="muted">Athlete program, camps and events in Bengaluru.</p>
+          <a class="btn btn--secondary" href="{{ base }}pages/about.html#athletes">See the program</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

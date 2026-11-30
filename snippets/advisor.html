@@ -1,0 +1,26 @@
+{% comment %} Fuel Advisor widget. In Shopify this is a theme app embed, switchable without touching theme code.
+In the prototype the conversation is scripted and all numbers are calculated in JS, the way the backend will do it. {% endcomment %}
+<button class="advisor-fab" type="button" aria-controls="advisor" aria-expanded="false" data-advisor-open>
+  <span class="advisor-fab__dot" aria-hidden="true"></span>
+  <span class="advisor-fab__label">Fuel Advisor</span>
+</button>
+
+<section class="advisor" id="advisor" role="dialog" aria-modal="true" aria-labelledby="advisor-title" hidden data-advisor>
+  <header class="advisor__head">
+    <div>
+      <h2 class="advisor__title" id="advisor-title">Fuel Advisor</h2>
+      <p class="xs muted">Prototype. Scripted answers, real maths.</p>
+    </div>
+    <div class="advisor__head-actions">
+      <button class="icon-btn" type="button" aria-label="Restart" data-advisor-restart><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+      <button class="icon-btn" type="button" aria-label="Close Fuel Advisor" data-advisor-close>{% render 'icon', name: 'close' %}</button>
+    </div>
+  </header>
+  <div class="advisor__log" role="log" aria-live="polite" aria-relevant="additions" data-advisor-log></div>
+  <div class="advisor__replies" data-advisor-replies></div>
+  <form class="advisor__input" data-advisor-form>
+    <label class="visually-hidden" for="advisor-text">Message</label>
+    <input class="input" id="advisor-text" type="text" placeholder="Type a message" autocomplete="off" data-advisor-text>
+    <button class="btn advisor__send" type="submit" aria-label="Send">{% render 'icon', name: 'send' %}</button>
+  </form>
+</section>

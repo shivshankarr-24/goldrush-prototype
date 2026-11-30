@@ -1,0 +1,38 @@
+<section class="section section--surface pmeter" aria-labelledby="pm-title">
+  <div class="container">
+    {% if product.caffeine_mg %}
+    <div class="pmeter__grid reveal">
+      <div class="stack-4">
+        <h2 class="h2" id="pm-title">Where it sits.</h2>
+        <p class="lede">{{ product.caffeine_pct }}% of the {{ shop.daily_caffeine_limit_mg }} mg daily guideline in one cup.</p>
+        {% if product.caffeine_mg > 350 %}<p class="small muted">One cup a day is the plan. Skip it late in the evening, in pregnancy or with a heart condition.</p>{% endif %}
+      </div>
+      <div class="pmeter__scale">
+        {% for c in coffees %}
+        <div class="pmeter__row {% if c.handle == product.handle %}is-current{% endif %}">
+          <span class="pmeter__name">{{ c.short_name }}</span>
+          <div class="meter" style="--pct: {{ c.caffeine_pct }}%" role="img" aria-label="{{ c.short_name }} {{ c.caffeine_mg }} mg"><span class="meter__fill"></span><span class="meter__limit"></span></div>
+          <span class="pmeter__mg">{{ c.caffeine_mg }} mg</span>
+        </div>
+        {% endfor %}
+        <p class="xs muted pmeter__legend">Black line: {{ shop.daily_caffeine_limit_mg }} mg a day, commonly cited for healthy adults.</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="pmeter__grid reveal">
+      <div class="stack-4">
+        <h2 class="h2" id="pm-title">What's inside.</h2>
+        <p class="lede">{{ product.ingredients | join: ', ' }}.</p>
+        {% if product.ingredients_status %}<p class="ph-note">{{ product.ingredients_status }}</p>{% endif %}
+      </div>
+      <dl class="nutri">
+        <div><dt>Protein</dt><dd>{% if product.protein_g %}{{ product.protein_g }} g{% else %}–{% endif %}</dd></div>
+        <div><dt>Calories</dt><dd>–</dd></div>
+        <div><dt>Carbs</dt><dd>–</dd></div>
+        <div><dt>Fat</dt><dd>–</dd></div>
+        <p class="ph-note nutri__note">Full nutrition per serving to come from the client.</p>
+      </dl>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+.athletes__rail { grid-auto-columns: 84%; }
+.athlete { display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-card); background: var(--color-bg); overflow: hidden; }
+.athlete__portrait { position: relative; aspect-ratio: 4 / 3; background: var(--color-surface-2); display: grid; place-items: center; }
+.athlete__initials { font-family: var(--font-display); font-size: 96px; line-height: 1; letter-spacing: -0.03em; color: rgba(20, 20, 20, 0.16); }
+.athlete__body { margin: 0; padding: var(--space-5); display: grid; gap: var(--space-5); align-content: space-between; }
+.athlete__quote { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.25; letter-spacing: -0.01em; }
+.athlete__body figcaption { display: grid; gap: 2px; font-size: var(--text-sm); }
+.athlete__body figcaption b { font-weight: 600; font-size: var(--text-md); }
+.athlete--program { background: var(--color-bg); grid-template-rows: auto 1fr; }
+.athlete__program-img { aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover; }
+.athlete__program { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-5); }
+.athlete__program .btn { margin-top: var(--space-3); }
+@media (min-width: 768px) {
+  .athletes__rail { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; }
+}

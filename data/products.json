@@ -1,0 +1,643 @@
+{
+  "shop": {
+    "name": "Goldrush",
+    "legal_name": "Goldrush Sports Coffee & Nutrition",
+    "city": "Indiranagar, Bengaluru",
+    "tagline": "Fuel your ambition. Taste the rush.",
+    "hashtag": "#Gritofachampion",
+    "currency": "INR",
+    "free_shipping_threshold": 99900,
+    "subscription_discount_pct": 10,
+    "subscription_frequencies": [
+      {
+        "value": 2,
+        "label": "Every 2 weeks"
+      },
+      {
+        "value": 4,
+        "label": "Every 4 weeks"
+      },
+      {
+        "value": 6,
+        "label": "Every 6 weeks"
+      }
+    ],
+    "daily_caffeine_limit_mg": 400,
+    "fssai_number": "11224333002261",
+    "fssai_status": "From the pack label. To confirm with client.",
+    "support_email": "hello@goldrush.example",
+    "support_phone": "+91 00000 00000",
+    "contact_status": "Placeholder until the client confirms",
+    "instagram_url": "https://www.instagram.com/",
+    "linkedin_url": "https://www.linkedin.com/"
+  },
+  "copy": {
+    "offer_bar": "Free shipping over ₹999. Subscribers save 10% on every bag.",
+    "hero": {
+      "headline": "Fuel your ambition.",
+      "subline": "Performance coffee, built for the work before the work.",
+      "button": "Find your fuel",
+      "rating_note": "Bengaluru roasted"
+    },
+    "blend_picker": {
+      "heading": "Choose your rush.",
+      "subline": "Three blends. One scale. Pick your dose.",
+      "scale_label": "Caffeine per cup",
+      "limit_label": "400 mg daily guideline"
+    },
+    "fuel_bombs": {
+      "heading": "Fuel Bombs.",
+      "subline": "Real food. 20 g protein. Made to carry."
+    },
+    "moments": {
+      "heading": "Shop by moment."
+    },
+    "advisor": {
+      "heading": "Find your fuel in 60 seconds.",
+      "subline": "Three questions. One blend, one grind, one plan.",
+      "button": "Start the advisor",
+      "examples": [
+        {
+          "q": "Goal",
+          "a": "Hyrox in 8 weeks"
+        },
+        {
+          "q": "Tolerance",
+          "a": "Medium"
+        },
+        {
+          "q": "Brew",
+          "a": "Aeropress"
+        }
+      ],
+      "result": "Inspired By Jordan, fine grind, every 2 weeks."
+    },
+    "subscribe": {
+      "heading": "Fuel for Champions.",
+      "subline": "Pick blends, grind and rhythm. Save 10% on every bag.",
+      "steps": [
+        "Pick your blends",
+        "Choose your grind",
+        "Set your rhythm"
+      ],
+      "button": "Build my subscription"
+    },
+    "athletes": {
+      "heading": "Proven on the start line.",
+      "status": "Permission pending. Quotes are from the current Goldrush site."
+    },
+    "reviews": {
+      "heading": "What people say.",
+      "status": "Quotes from the current Goldrush site, some about the café. Live product reviews will come from the reviews app."
+    },
+    "story_strip": {
+      "line": "It started with one cappuccino in Bangalore, 2015.",
+      "button": "Read our story"
+    },
+    "newsletter": {
+      "heading": "First pour, first.",
+      "subline": "New blends, drops and athlete camps. No spam.",
+      "button": "Join",
+      "success": "You're in. Watch your inbox."
+    },
+    "collection": {
+      "title": "Shop all fuel.",
+      "intro": "Coffee for the dose. Fuel Bombs for the gap between meals."
+    },
+    "about": {
+      "opening": "We built coffee for people who train before sunrise.",
+      "sourcing_heading": "Five origins. One standard.",
+      "promise_heading": "Nothing extra. Ever.",
+      "cta_heading": "Ready to rush?",
+      "cta_button": "Find your fuel"
+    }
+  },
+  "timeline": [
+    {
+      "year": "2015",
+      "text": "First cappuccino in Bangalore."
+    },
+    {
+      "year": "2018",
+      "text": "Eight coffee-producing countries."
+    },
+    {
+      "year": "2019",
+      "text": "Coffee Garage opens."
+    },
+    {
+      "year": "2022–24",
+      "text": "3,000+ hours of R&D."
+    },
+    {
+      "year": "2024",
+      "text": "Goldrush launches."
+    }
+  ],
+  "origins": [
+    {
+      "country": "Kenya",
+      "note": "Bright, structured"
+    },
+    {
+      "country": "Colombia",
+      "note": "Sweet, balanced"
+    },
+    {
+      "country": "Brazil",
+      "note": "Chocolate, body"
+    },
+    {
+      "country": "Burundi",
+      "note": "Floral, clean"
+    },
+    {
+      "country": "India",
+      "note": "Robusta, power"
+    }
+  ],
+  "claims": [
+    "100% coffee",
+    "No additives",
+    "No sugar",
+    "Roasted in Bengaluru",
+    "FSSAI licensed"
+  ],
+  "moments": [
+    {
+      "handle": "pre-workout",
+      "title": "Pre-workout",
+      "line": "The 30 minutes before.",
+      "image": "moment-preworkout.webp",
+      "w": 1200,
+      "h": 801,
+      "alt": "Runner lacing a shoe on a wooden bench"
+    },
+    {
+      "handle": "deep-work",
+      "title": "Deep work",
+      "line": "Long blocks. Clear head.",
+      "image": "moment-deepwork.webp",
+      "w": 1000,
+      "h": 1333,
+      "alt": "Laptop and a cup of coffee on a bed in morning light"
+    },
+    {
+      "handle": "recovery",
+      "title": "Recovery",
+      "line": "Protein when it counts.",
+      "image": "moment-recovery.webp",
+      "w": 1000,
+      "h": 1500,
+      "alt": "Athlete stretching on a studio floor"
+    }
+  ],
+  "athletes": [
+    {
+      "name": "C.S. Santosh",
+      "role": "3-time Dakar Rally finisher",
+      "initials": "CS",
+      "quote": "The performance angle instantly caught my attention. Gave it a shot and honestly, it blew me away."
+    },
+    {
+      "name": "Tim Sharma",
+      "role": "Professional triathlete",
+      "initials": "TS",
+      "quote": "That caffeine kick is exactly how I like to start my day."
+    }
+  ],
+  "reviews": {
+    "average": 4.8,
+    "count": null,
+    "items": [
+      {
+        "author": "Deepanita",
+        "rating": 5,
+        "text": "The coffee in itself tasted so good. Packaging was also fantastic."
+      },
+      {
+        "author": "Bhavesh",
+        "rating": 5,
+        "text": "The coffee had a bold, rich flavor with just the right balance of strength and smoothness."
+      },
+      {
+        "author": "Neha",
+        "rating": 5,
+        "text": "Goldrush Sports Coffee’s cortado is smooth, rich, and simply perfect."
+      }
+    ],
+    "summary_status": "Sample summary. Live rating comes from the reviews app."
+  },
+  "faq": [
+    {
+      "q": "How much caffeine is in one cup?",
+      "a": "Tiger 191 mg, Jordan 287 mg, Bolt 382 mg per cup. Most healthy adults stay under 400 mg a day."
+    },
+    {
+      "q": "Which grind should I pick?",
+      "a": "Fine for espresso and Aeropress, medium for pour-over, coarse for French press. Whole bean keeps longest."
+    },
+    {
+      "q": "When is the best time to drink it?",
+      "a": "30 to 45 minutes before training or a long work block. Avoid late evenings."
+    },
+    {
+      "q": "Can I pause or skip my subscription?",
+      "a": "Yes. Skip, pause or change blends any time from your account."
+    },
+    {
+      "q": "Is it safe during pregnancy?",
+      "a": "Please speak to your doctor first. Our high-caffeine blends are not recommended during pregnancy."
+    }
+  ],
+  "brew_guide": [
+    {
+      "method": "Aeropress",
+      "grind": "Fine",
+      "ratio": "15 g : 220 ml",
+      "time": "2 min",
+      "steps": "Bloom 30 s. Stir. Steep 90 s. Press slow."
+    },
+    {
+      "method": "French press",
+      "grind": "Coarse",
+      "ratio": "30 g : 500 ml",
+      "time": "4 min",
+      "steps": "Pour, stir once, steep 4 min, press."
+    },
+    {
+      "method": "Espresso",
+      "grind": "Very fine",
+      "ratio": "18 g : 36 g",
+      "time": "28 s",
+      "steps": "Tamp level. Pull 36 g in 26 to 30 s."
+    },
+    {
+      "method": "Pour-over",
+      "grind": "Medium",
+      "ratio": "15 g : 250 ml",
+      "time": "3 min",
+      "steps": "Bloom 40 s. Pour in slow circles. Drain by 3 min."
+    }
+  ],
+  "products": [
+    {
+      "id": 1001,
+      "handle": "inspired-by-tiger",
+      "range": "coffee",
+      "range_label": "Performance Coffee",
+      "display_name": "Inspired By Tiger",
+      "tagline": "Champion Blend",
+      "price": 150000,
+      "pack": "250 g",
+      "caffeine_mg": 191,
+      "caffeine_level": "low",
+      "roast": "Medium dark",
+      "tasting_notes": [
+        "Baker's chocolate",
+        "Citrus blossom",
+        "Butter cookies"
+      ],
+      "origin": [],
+      "moment": [
+        "deep-work"
+      ],
+      "goal": [
+        "focus"
+      ],
+      "rating": null,
+      "rating_count": 0,
+      "image": "pack-tiger.webp",
+      "image_alt": "Inspired By Tiger pack and pouch",
+      "image2": "label-tiger.webp",
+      "image2_alt": "Inspired By Tiger label art",
+      "lifestyle": [
+        "moment-deepwork.webp",
+        "brew-aeropress.webp"
+      ],
+      "summary": "The steady one. Clean focus for long blocks.",
+      "options": {
+        "grind": [
+          "Whole bean",
+          "Coarse",
+          "Medium",
+          "Fine",
+          "Very fine"
+        ],
+        "pack": [
+          "250 g",
+          "500 g"
+        ]
+      },
+      "unavailable": {
+        "pack": [
+          "500 g"
+        ]
+      },
+      "pairs_with": "golden-protein-ball",
+      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India."
+    },
+    {
+      "id": 1002,
+      "handle": "inspired-by-jordan",
+      "range": "coffee",
+      "range_label": "Performance Coffee",
+      "display_name": "Inspired By Jordan",
+      "tagline": "Strategy",
+      "price": 150000,
+      "pack": "250 g",
+      "caffeine_mg": 287,
+      "caffeine_level": "medium",
+      "roast": "Medium dark",
+      "tasting_notes": [
+        "Spice",
+        "Cedar",
+        "Roasted nuts"
+      ],
+      "origin": [],
+      "moment": [
+        "pre-workout",
+        "deep-work"
+      ],
+      "goal": [
+        "endurance",
+        "focus"
+      ],
+      "rating": null,
+      "rating_count": 0,
+      "image": "pack-jordan.webp",
+      "image_alt": "Inspired By Jordan pack and pouch",
+      "image2": "label-jordan.webp",
+      "image2_alt": "Inspired By Jordan label art",
+      "lifestyle": [
+        "moment-preworkout.webp",
+        "brew-aeropress.webp"
+      ],
+      "summary": "The all-rounder. Training days and deadlines.",
+      "options": {
+        "grind": [
+          "Whole bean",
+          "Coarse",
+          "Medium",
+          "Fine",
+          "Very fine"
+        ],
+        "pack": [
+          "250 g",
+          "500 g"
+        ]
+      },
+      "unavailable": {
+        "pack": [
+          "500 g"
+        ]
+      },
+      "pairs_with": "golden-protein-ball",
+      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India."
+    },
+    {
+      "id": 1003,
+      "handle": "inspired-by-bolt",
+      "range": "coffee",
+      "range_label": "Performance Coffee",
+      "display_name": "Inspired By Bolt",
+      "tagline": "Mach Speed",
+      "price": 150000,
+      "pack": "250 g",
+      "caffeine_mg": 382,
+      "caffeine_level": "high",
+      "roast": "Medium dark",
+      "tasting_notes": [
+        "Caramel",
+        "Milk chocolate",
+        "Sweet cream"
+      ],
+      "origin": [],
+      "claims_extra": [
+        "100% robusta"
+      ],
+      "moment": [
+        "pre-workout"
+      ],
+      "goal": [
+        "strength",
+        "endurance"
+      ],
+      "rating": null,
+      "rating_count": 0,
+      "image": "pack-bolt.webp",
+      "image_alt": "Inspired By Bolt pack and pouch",
+      "image2": "label-bolt.webp",
+      "image2_alt": "Inspired By Bolt label art",
+      "lifestyle": [
+        "moment-run.webp",
+        "brew-aeropress.webp"
+      ],
+      "summary": "The big one. One cup, race-day dose.",
+      "options": {
+        "grind": [
+          "Whole bean",
+          "Coarse",
+          "Medium",
+          "Fine",
+          "Very fine"
+        ],
+        "pack": [
+          "250 g",
+          "500 g"
+        ]
+      },
+      "unavailable": {
+        "pack": [
+          "500 g"
+        ]
+      },
+      "pairs_with": "golden-protein-ball",
+      "origin_status": "Blend origins to confirm. Goldrush sources from Kenya, Colombia, Brazil, Burundi and India."
+    },
+    {
+      "id": 2001,
+      "handle": "golden-protein-ball",
+      "range": "fuel-bombs",
+      "range_label": "Fuel Bombs",
+      "display_name": "Golden Protein Ball",
+      "tagline": "Turmeric and ginger",
+      "price": 199900,
+      "pack": "650 g",
+      "protein_g": 20,
+      "protein_basis": "per serving",
+      "calories": null,
+      "ingredients": [
+        "Turmeric",
+        "Ginger",
+        "Black pepper",
+        "Seeds",
+        "Dates"
+      ],
+      "moment": [
+        "recovery"
+      ],
+      "goal": [
+        "strength",
+        "endurance",
+        "fat-loss"
+      ],
+      "rating": null,
+      "rating_count": 0,
+      "image": null,
+      "placeholder_tone": "gold",
+      "summary": "Anti-inflammatory spice, slow energy.",
+      "options": {
+        "pack": [
+          "650 g"
+        ]
+      },
+      "unavailable": {},
+      "pairs_with": "inspired-by-jordan",
+      "claims": [
+        "20 g protein",
+        "Turmeric and ginger",
+        "Made with dates"
+      ]
+    },
+    {
+      "id": 2002,
+      "handle": "chocolate-hemp-ball",
+      "range": "fuel-bombs",
+      "range_label": "Fuel Bombs",
+      "display_name": "Chocolate Hemp Ball",
+      "tagline": "Cacao and hemp",
+      "price": 199900,
+      "pack": "650 g",
+      "pack_status": "To confirm",
+      "protein_g": null,
+      "protein_basis": "per serving",
+      "calories": null,
+      "ingredients": [
+        "Cacao",
+        "Hemp seeds",
+        "Dates"
+      ],
+      "ingredients_status": "To confirm",
+      "moment": [
+        "recovery"
+      ],
+      "goal": [
+        "strength",
+        "fat-loss"
+      ],
+      "rating": null,
+      "rating_count": 0,
+      "image": null,
+      "placeholder_tone": "cocoa",
+      "summary": "Nutrition to come from the client.",
+      "options": {
+        "pack": [
+          "650 g"
+        ]
+      },
+      "unavailable": {},
+      "pairs_with": "inspired-by-bolt",
+      "claims": [
+        "Protein to confirm"
+      ]
+    },
+    {
+      "id": 2003,
+      "handle": "pistachio-rose-ball",
+      "range": "fuel-bombs",
+      "range_label": "Fuel Bombs",
+      "display_name": "Pistachio Rose Ball",
+      "tagline": "Pistachio and rose",
+      "price": 199900,
+      "pack": "650 g",
+      "pack_status": "To confirm",
+      "protein_g": null,
+      "protein_basis": "per serving",
+      "calories": null,
+      "ingredients": [
+        "Pistachio",
+        "Rose",
+        "Dates"
+      ],
+      "ingredients_status": "To confirm",
+      "moment": [
+        "recovery",
+        "deep-work"
+      ],
+      "goal": [
+        "focus",
+        "endurance"
+      ],
+      "rating": null,
+      "rating_count": 0,
+      "image": null,
+      "placeholder_tone": "rose",
+      "summary": "Nutrition to come from the client.",
+      "options": {
+        "pack": [
+          "650 g"
+        ]
+      },
+      "unavailable": {},
+      "pairs_with": "inspired-by-tiger",
+      "claims": [
+        "Protein to confirm"
+      ]
+    },
+    {
+      "id": 3001,
+      "handle": "aeropress-bundle",
+      "range": "bundles",
+      "range_label": "Bundles",
+      "display_name": "Aeropress Bundle",
+      "tagline": "Brewer plus one blend",
+      "price": null,
+      "coming_soon": true,
+      "moment": [
+        "pre-workout",
+        "deep-work"
+      ],
+      "goal": [],
+      "image": "brew-aeropress.webp",
+      "image_alt": "Water poured into an Aeropress",
+      "summary": "Coming soon.",
+      "rating": null,
+      "rating_count": 0
+    },
+    {
+      "id": 4001,
+      "handle": "goldrush-tee",
+      "range": "merch",
+      "range_label": "Merch",
+      "display_name": "Goldrush Training Tee",
+      "tagline": "#Gritofachampion",
+      "price": null,
+      "coming_soon": true,
+      "moment": [],
+      "goal": [],
+      "image": null,
+      "placeholder_tone": "ink",
+      "summary": "Coming soon.",
+      "rating": null,
+      "rating_count": 0
+    },
+    {
+      "id": 4002,
+      "handle": "goldrush-tumbler",
+      "range": "merch",
+      "range_label": "Merch",
+      "display_name": "Goldrush Tumbler",
+      "tagline": "Hot or cold, all day",
+      "price": null,
+      "coming_soon": true,
+      "moment": [],
+      "goal": [],
+      "image": null,
+      "placeholder_tone": "ink",
+      "summary": "Coming soon.",
+      "rating": null,
+      "rating_count": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{% if product.pairs %}
+<section class="section stack" aria-labelledby="stack-title">
+  <div class="container stack__grid">
+    <div class="stack-3 reveal">
+      <h2 class="h2" id="stack-title">Complete your stack.</h2>
+      <p class="lede">{% if product.range == 'coffee' %}Coffee before. Protein after.{% else %}Protein after. Coffee before.{% endif %}</p>
+    </div>
+    <div class="grid-products stack__cards">
+      {% for s in product.stack %}{% render 'product-card', product: s %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

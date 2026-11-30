@@ -1,0 +1,26 @@
+<section class="section advisor-promo" aria-labelledby="ap-title">
+  <div class="container">
+    <div class="ap reveal">
+      <div class="ap__copy">
+        <h2 class="h2" id="ap-title">{{ copy.advisor.heading }}</h2>
+        <p class="lede">{{ copy.advisor.subline }}</p>
+        <button class="btn" type="button" data-advisor-open>{{ copy.advisor.button }} {% render 'icon', name: 'arrow' %}</button>
+      </div>
+      <div class="ap__chat" aria-hidden="true">
+        {% for e in copy.advisor.examples %}
+        <div class="ap__row">
+          <span class="ap__q">{{ e.q }}</span>
+          <span class="ap__a">{{ e.a }}</span>
+        </div>
+        {% endfor %}
+        <div class="ap__result">
+          <img src="{{ base }}assets/img/pack-jordan.webp" alt="" width="120" height="120" loading="lazy">
+          <div>
+            <p class="ap__result-title">Your fuel</p>
+            <p class="small">{{ copy.advisor.result }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

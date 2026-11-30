@@ -1,0 +1,16 @@
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero__media">
+    <source media="(max-width: 767px)" srcset="{{ base }}assets/img/hero-mobile.webp" width="900" height="1200">
+    <img src="{{ base }}assets/img/about-cyclist-1600.webp" srcset="{{ base }}assets/img/about-cyclist-1600.webp 1600w, {{ base }}assets/img/about-cyclist.webp 2400w" sizes="100vw" width="2400" height="1600" alt="Cyclist with a cup of coffee at dawn, looking over the city" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <span class="ph-tag hero__ph">Stock placeholder until the shoot</span>
+
+  <div class="container hero__content">
+    <h1 class="h1 hero__title" id="hero-title">{{ copy.hero.headline }}</h1>
+    <p class="hero__sub">{{ copy.hero.subline }}</p>
+    <div class="hero__actions">
+      <button class="btn btn--light" type="button" data-advisor-open>{{ copy.hero.button }} {% render 'icon', name: 'arrow' %}</button>
+    </div>
+  </div>
+</section>

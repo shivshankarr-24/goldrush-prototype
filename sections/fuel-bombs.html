@@ -1,0 +1,29 @@
+<section class="section section--surface fuel-bombs" aria-labelledby="fb-title">
+  <div class="container fb">
+    <div class="fb__intro reveal">
+      <h2 class="h2" id="fb-title">{{ copy.fuel_bombs.heading }}</h2>
+      <p class="lede">{{ copy.fuel_bombs.subline }}</p>
+      <p class="display-number fb__big">20<span class="unit">g protein</span></p>
+      <p class="ph-note">Packshots and full nutrition to come from the client.</p>
+      <a class="link" href="{{ base }}collections/all.html?range=fuel-bombs">Shop Fuel Bombs {% render 'icon', name: 'arrow' %}</a>
+    </div>
+    <div class="fb__list">
+      {% for p in fuel_bombs %}
+      <article class="fb-item reveal" data-card>
+        <div class="fb-item__media">
+          <div class="ph-art" data-tone="{{ p.placeholder_tone }}"><span class="ph-art__ball" data-name="{{ p.short_name }}"></span></div>
+          <span class="ph-tag">Packshot to come</span>
+        </div>
+        <div class="fb-item__body">
+          <h3 class="fb-item__name"><a href="{{ base }}products/{{ p.handle }}.html" data-product-name="{{ p.handle }}">{{ p.display_name }}</a></h3>
+          <p class="small muted">{{ p.ingredients | join: ', ' }}</p>
+          <div class="fb-item__foot">
+            <p class="fb-item__num">{% if p.protein_g %}<b>{{ p.protein_g }} g</b> protein{% else %}<span class="muted">Protein TBC</span>{% endif %}</p>
+          </div>
+        </div>
+        <button class="btn btn--small btn--secondary fb-item__add" type="button" data-quick-add="{{ p.handle }}" aria-label="Add {{ p.display_name }}, {{ p.price | money }}">Add · {{ p.price | money }}</button>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "goldrush",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["serve.mjs", "4173"],
+      "port": 4173
+    }
+  ]
+}

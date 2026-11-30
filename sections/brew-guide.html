@@ -1,0 +1,20 @@
+<section class="section section--surface brew" aria-labelledby="brew-title" data-brew>
+  <div class="container brew__grid">
+    <div class="stack-4 reveal">
+      <h2 class="h2" id="brew-title">Brew it right.</h2>
+      <div class="tabs" role="tablist" aria-label="Brew method">
+        {% for b in brew_guide %}<button class="tab" type="button" role="tab" id="brew-tab-{{ forloop.index }}" aria-controls="brew-panel-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {% unless forloop.first %}tabindex="-1"{% endunless %}>{{ b.method }}</button>{% endfor %}
+      </div>
+    </div>
+    {% for b in brew_guide %}
+    <div class="brew__panel reveal" role="tabpanel" id="brew-panel-{{ forloop.index }}" aria-labelledby="brew-tab-{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+      <dl class="brew__stats">
+        <div><dt>Grind</dt><dd>{{ b.grind }}</dd></div>
+        <div><dt>Ratio</dt><dd>{{ b.ratio }}</dd></div>
+        <div><dt>Time</dt><dd>{{ b.time }}</dd></div>
+      </dl>
+      <p class="lede">{{ b.steps }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

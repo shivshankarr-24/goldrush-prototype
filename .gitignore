@@ -1,0 +1,7 @@
+dist/
+node_modules/
+cook/stills/
+cook/compare/
+.DS_Store
+Thumbs.db
+cook/

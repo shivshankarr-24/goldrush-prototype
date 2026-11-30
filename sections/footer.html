@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <img src="{{ base }}assets/img/logo-goldrush.png" width="300" height="94" alt="Goldrush Sports Coffee" class="site-footer__logo" loading="lazy">
+        <p class="h3 site-footer__tag">{{ shop.tagline }}</p>
+        <p class="muted small">{{ shop.hashtag }}</p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Shop">
+        <h2 class="site-footer__h">Shop</h2>
+        <ul>
+          <li><a href="{{ base }}collections/all.html?range=coffee">Coffee</a></li>
+          <li><a href="{{ base }}collections/all.html?range=fuel-bombs">Fuel Bombs</a></li>
+          <li><a href="{{ base }}collections/all.html?range=bundles">Bundles</a></li>
+          <li><a href="{{ base }}collections/all.html?range=merch">Merch</a></li>
+          <li><a href="{{ base }}index.html#section-subscribe">Subscribe</a></li>
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Help">
+        <h2 class="site-footer__h">Help</h2>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Track order</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Talk to us</h2>
+        <ul>
+          <li><a href="mailto:{{ shop.support_email }}">{{ shop.support_email }}</a></li>
+          <li><a href="tel:{{ shop.support_phone }}">{{ shop.support_phone }}</a></li>
+        </ul>
+        <div class="site-footer__social">
+          <a class="icon-btn" href="{{ shop.instagram_url }}" aria-label="Goldrush on Instagram" rel="noopener">{% render 'icon', name: 'instagram' %}</a>
+          <a class="icon-btn" href="{{ shop.linkedin_url }}" aria-label="Goldrush on LinkedIn" rel="noopener">{% render 'icon', name: 'linkedin' %}</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© 2026 {{ shop.legal_name }}, {{ shop.city }}</p>
+      <p>FSSAI Lic. No. {{ shop.fssai_number }}</p>
+      <p class="ph-note">Prototype: contact details and FSSAI number to confirm with the client.</p>
+    </div>
+  </div>
+</footer>

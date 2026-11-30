@@ -1,0 +1,58 @@
+<header class="site-header {% if template == 'index' %}site-header--overlay{% endif %}" data-header>
+  <div class="container site-header__inner">
+    <button class="icon-btn site-header__menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>{% render 'icon', name: 'menu' %}</button>
+
+    <a class="site-header__logo" href="{{ base }}index.html" aria-label="Goldrush home">
+      <img class="logo logo--dark" src="{{ base }}assets/img/logo-goldrush.png" width="300" height="94" alt="Goldrush Sports Coffee">
+      <img class="logo logo--light" src="{{ base }}assets/img/logo-goldrush-white.png" width="300" height="94" alt="" aria-hidden="true">
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="{{ base }}collections/all.html" {% if template == 'collection' %}aria-current="page"{% endif %}>Shop</a></li>
+        <li><a href="{{ base }}index.html#section-subscribe">Subscribe</a></li>
+        <li><button type="button" data-advisor-open>Fuel Advisor</button></li>
+        <li><a href="{{ base }}pages/about.html#athletes">Athletes</a></li>
+        <li><a href="{{ base }}pages/about.html" {% if template == 'about' %}aria-current="page"{% endif %}>Story</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__icons">
+      <button class="icon-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="search" data-search-open>{% render 'icon', name: 'search' %}</button>
+      <a class="icon-btn site-header__account" href="#" aria-label="Account">{% render 'icon', name: 'account' %}</a>
+      <button class="icon-btn site-header__cart" type="button" aria-label="Cart, 0 items" aria-controls="cart-drawer" data-cart-open>
+        {% render 'icon', name: 'cart' %}
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="search" id="search" role="search" hidden data-search>
+    <div class="container search__inner">
+      <label class="visually-hidden" for="search-input">Search products</label>
+      <input class="input search__input" id="search-input" type="search" placeholder="Search coffee, Fuel Bombs" autocomplete="off" data-search-input>
+      <button class="icon-btn" type="button" aria-label="Close search" data-search-close>{% render 'icon', name: 'close' %}</button>
+      <ul class="search__results" data-search-results aria-live="polite"></ul>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+  <div class="mobile-menu__top">
+    <img src="{{ base }}assets/img/logo-goldrush.png" width="300" height="94" alt="Goldrush Sports Coffee" class="mobile-menu__logo">
+    <button class="icon-btn" type="button" aria-label="Close menu" data-menu-close>{% render 'icon', name: 'close' %}</button>
+  </div>
+  <nav aria-label="Mobile">
+    <ul class="mobile-menu__list">
+      <li><a href="{{ base }}collections/all.html">Shop</a></li>
+      <li><a href="{{ base }}index.html#section-subscribe" data-menu-close>Subscribe</a></li>
+      <li><button type="button" data-advisor-open data-menu-close>Fuel Advisor</button></li>
+      <li><a href="{{ base }}pages/about.html#athletes">Athletes</a></li>
+      <li><a href="{{ base }}pages/about.html">Story</a></li>
+    </ul>
+  </nav>
+  <div class="mobile-menu__foot">
+    <a class="link" href="#">Account</a>
+    <a class="link" href="#">Track order</a>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<section class="section section--surface newsletter" aria-labelledby="nl-title">
+  <div class="container nl reveal">
+    <div class="nl__copy">
+      <h2 class="h2" id="nl-title">{{ copy.newsletter.heading }}</h2>
+      <p class="lede">{{ copy.newsletter.subline }}</p>
+    </div>
+    <form class="nl__form" novalidate data-newsletter>
+      <div class="tabs nl__channel" role="radiogroup" aria-label="Get updates by">
+        <button class="tab" type="button" role="radio" aria-checked="true" aria-selected="true" data-channel="email">Email</button>
+        <button class="tab" type="button" role="radio" aria-checked="false" aria-selected="false" data-channel="whatsapp">WhatsApp</button>
+      </div>
+      <div class="field">
+        <label class="visually-hidden" for="nl-input" data-nl-label>Email address</label>
+        <input class="input" id="nl-input" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required data-nl-input aria-describedby="nl-error">
+        <button class="btn" type="submit">{{ copy.newsletter.button }}</button>
+      </div>
+      <p class="field-error" id="nl-error" hidden data-nl-error></p>
+      <p class="xs muted">By joining you agree to hear from Goldrush. Unsubscribe any time.</p>
+    </form>
+    <div class="nl__success" hidden data-nl-success tabindex="-1">
+      <span class="nl__tick" aria-hidden="true">{% render 'icon', name: 'check' %}</span>
+      <p class="h3">{{ copy.newsletter.success }}</p>
+    </div>
+  </div>
+</section>

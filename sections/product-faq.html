@@ -1,0 +1,13 @@
+<section class="section pfaq" aria-labelledby="faq-title">
+  <div class="container pfaq__grid">
+    <h2 class="h2 reveal" id="faq-title">Questions.</h2>
+    <div class="accordion reveal">
+      {% for f in faq %}
+      <details {% if forloop.first %}open{% endif %}>
+        <summary>{{ f.q }}</summary>
+        <div class="accordion__body">{{ f.a }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

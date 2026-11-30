@@ -1,0 +1,27 @@
+<aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden data-cart-drawer>
+  <div class="drawer__head">
+    <h2 class="h3" id="cart-title">Your cart <span class="drawer__count muted" data-cart-count-label></span></h2>
+    <button class="icon-btn" type="button" aria-label="Close cart" data-cart-close>{% render 'icon', name: 'close' %}</button>
+  </div>
+
+  <div class="drawer__ship" data-ship>
+    <p class="small" data-ship-text>Free shipping over {{ shop.free_shipping_threshold | money }}.</p>
+    <div class="meter drawer__meter" role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-ship-meter style="--pct: 0%"><span class="meter__fill"></span></div>
+  </div>
+
+  <div class="drawer__body" data-cart-body>
+    <ul class="drawer__items" data-cart-items></ul>
+    <div class="drawer__empty" data-cart-empty>
+      <p class="h3">Nothing here yet.</p>
+      <p class="muted">Not sure where to start?</p>
+      <button class="btn btn--secondary" type="button" data-advisor-open data-cart-close>Find your fuel</button>
+    </div>
+    <div class="drawer__xsell" data-cart-xsell hidden></div>
+  </div>
+
+  <div class="drawer__foot" data-cart-foot hidden>
+    <div class="drawer__total"><span>Subtotal</span><span class="price" data-cart-total>₹0</span></div>
+    <p class="xs muted">Shipping and taxes at checkout.</p>
+    <button class="btn btn--block" type="button" data-checkout>Checkout</button>
+  </div>
+</aside>

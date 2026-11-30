@@ -1,0 +1,116 @@
+/* Goldrush design tokens. The only place colours, type, spacing, radius and motion are set.
+   In Shopify these become theme settings (settings_schema.json). */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/fraunces-var-latin.woff2') format('woff2');
+  font-weight: 300 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/inter-var-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  /* colour */
+  --color-bg: #FAF8F4;
+  --color-surface: #F2EEE6;
+  --color-surface-2: #E9E3D8;
+  --color-ink: #141414;
+  --color-ink-soft: #2A2A2A;
+  --color-muted: #6B6B6B;
+  --color-line: #DDD6C9;
+  --color-white: #FFFFFF;
+  --color-accent: #C8A24A;          /* gold: one accent per screen, never body text */
+  --color-accent-ink: #7A5E16;      /* gold for text, AA on bg and surface */
+  --color-accent-soft: #EFE3C4;
+  --color-success: #2F6B3B;
+  --color-error: #A3261B;
+  --color-scrim: rgba(18, 14, 10, 0.36);
+
+  /* type */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-h1: 40px;   /* mobile; 64 on desktop */
+  --text-h2: 32px;   /* mobile; 44 on desktop */
+  --text-h3: 24px;   /* mobile; 32 on desktop */
+  --text-lg: 18px;
+  --text-md: 16px;
+  --text-sm: 14px;
+  --text-xs: 13px;
+  --text-number: 56px; /* big numbers: mg, g, % */
+  --leading-tight: 1.04;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --tracking-display: -0.02em;
+
+  /* spacing: 8 px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+  --section-pad: var(--space-9);   /* 64 mobile, 96 desktop */
+
+  /* layout */
+  --container: 1280px;
+  --gutter: 24px;
+  --header-h: 64px;
+  --offer-h: 40px;
+
+  /* radius */
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* elevation: hairlines, not shadows */
+  --shadow-panel: 0 12px 40px rgba(20, 20, 20, 0.10);
+  --shadow-lift: 0 6px 18px rgba(20, 20, 20, 0.07);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 200ms;
+  --dur-base: 260ms;
+  --dur-slow: 300ms;
+
+  /* controls */
+  --control-h: 48px;
+  --tap: 44px;
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ink);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-h1: 52px;
+    --text-h2: 38px;
+    --text-h3: 28px;
+    --text-number: 64px;
+    --gutter: 32px;
+    --header-h: 72px;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --text-h1: 64px;
+    --text-h2: 44px;
+    --text-h3: 32px;
+    --text-number: 72px;
+    --section-pad: var(--space-11);
+    --gutter: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}

@@ -1,0 +1,9 @@
+<section class="section--tight pclaims" aria-label="Product claims">
+  <div class="container pclaims__inner reveal">
+    <ul class="chips">
+      {% if product.range == 'coffee' %}{% for c in claims %}<li class="chip chip--solid">{{ c }}</li>{% endfor %}{% for c in product.claims_extra %}<li class="chip chip--solid">{{ c }}</li>{% endfor %}
+      {% else %}{% for c in product.claims %}<li class="chip chip--solid">{{ c }}</li>{% endfor %}{% endif %}
+    </ul>
+    <p class="xs muted">FSSAI Lic. No. {{ shop.fssai_number }}</p>
+  </div>
+</section>

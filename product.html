@@ -1,0 +1,8 @@
+{% comment %} Product. Becomes templates/product.json in Shopify; numbers come from goldrush.* metafields. {% endcomment %}
+{% section 'main-product' %}
+{% section 'product-meter' %}
+{% if product.range == 'coffee' %}{% section 'product-notes' %}{% section 'brew-guide' %}{% endif %}
+{% section 'product-claims' %}
+{% section 'complete-stack' %}
+{% section 'product-reviews' %}
+{% section 'product-faq' %}

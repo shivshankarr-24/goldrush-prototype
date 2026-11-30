@@ -1,0 +1,13 @@
+.nl { display: grid; gap: var(--space-6); }
+.nl__copy { display: grid; gap: var(--space-3); }
+.nl__form { display: grid; gap: var(--space-3); max-width: 520px; width: 100%; }
+.nl__channel { margin-bottom: var(--space-2); }
+.nl__success { display: flex; align-items: center; gap: var(--space-4); animation: fade-in var(--dur-base) var(--ease-out); }
+.nl__success:focus-visible { box-shadow: none; }
+.nl__tick { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent); color: var(--color-ink); }
+.nl__tick svg { width: 20px; height: 20px; }
+@media (max-width: 479px) { .nl .field { flex-direction: column; } }
+@media (min-width: 1024px) {
+  .nl { grid-template-columns: 1fr 1fr; gap: var(--space-10); align-items: end; }
+  .nl__form, .nl__success { justify-self: end; }
+}

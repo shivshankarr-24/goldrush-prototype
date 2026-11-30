@@ -1,0 +1,14 @@
+<section class="section ab-time" aria-labelledby="tl-title">
+  <div class="container">
+    <div class="section-head reveal"><h2 class="h2" id="tl-title">Nine years to the first bag.</h2></div>
+    <ol class="tl">
+      {% for t in timeline %}
+      <li class="tl__item reveal">
+        <span class="tl__dot" aria-hidden="true"></span>
+        <p class="tl__year">{{ t.year }}</p>
+        <p class="tl__text">{{ t.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
